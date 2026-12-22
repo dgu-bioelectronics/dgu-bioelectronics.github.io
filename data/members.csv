@@ -1,13 +1,13 @@
-group,name,role,note,photo,link,scholar,citations,h_index,asof,orcid
-PI,Prof. Sanggil Han,Professor,"Professional Experience: Assistant Professor, Dongguk University (2026.09 ~ present) | Assistant Professor, Incheon National University (2023.03 ~ 2026.08) | Postdoctoral Research Associate, University of Cambridge, UK (2018 ~ 2023) | Researcher, SK Hynix, Korea || Education: PhD, University of Cambridge, UK (2018) | MSc, Seoul National University, Korea (2013) | BSc, Dongguk University, Korea (2011)",img/people/sanggil-han.jpg,,https://scholar.google.com/citations?user=FKDanngAAAAJ,997,15,2026.12,https://orcid.org/0000-0001-8588-5466
-Postdoc,"Miguel Boratto, PhD",Postdoc (Brain Pool Fellow),"Professional Experience: Brain Pool Fellow, Dongguk University (2026.09 ~ present) | Brain Pool Fellow, Incheon National University (2024.07 ~ 2026.09) | Postdoc, Sao Paulo State University, Brazil (2019.07 ~ 2024.06) | Visiting researcher, University of Cambridge, UK (2022.03 ~ 2023.02) | Postdoc, Federal University of Santa Catarina, Brazil (2018.05 ~ 2019.06) || Education: PhD, Sao Paulo State University, Brazil (2018)",img/people/miguel-boratto.jpg,,https://scholar.google.com/citations?user=pE4RVcIAAAAJ,,,,https://orcid.org/0000-0001-7055-0751
-M.S.,Cheolwon Lee,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/cheolwon-lee.jpg,,,,,,https://orcid.org/0009-0004-7445-3798
-M.S.,Suhyeon Jang,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/suhyeon-jang.jpg,,,,,,https://orcid.org/0009-0000-1118-2872
-M.S.,Wongap Shin,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/wongap-shin.jpg,,,,,,https://orcid.org/0009-0009-6493-8210
-M.S.,Seunghun Lee,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/seunghun-lee.jpg,,,,,,
-M.S.,Yewon Jung,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/yewon-jung.jpg,,,,,,
-Undergrad,Chaeeun Kim,4th year,Dongguk University | Electronic and Electrical Engineering,img/people/chaeeun-kim.jpg,,,,,,
-Undergrad,Minseop Kim,4th year,Dongguk University | Electronic and Electrical Engineering,img/people/minseop-kim.jpg,,,,,,
-Undergrad,Taegyu Kim,3rd year,Dongguk University | Electronic and Electrical Engineering,img/people/taegyu-kim.jpg,,,,,,
-Undergrad,Seokhwan Hong,3rd year,Dongguk University | Electronic and Electrical Engineering,img/people/seokhwan-hong.jpg,,,,,,
-Visitor,Luke Gatecliff,Visitor,University of Cambridge: 2024.02 ~ 2024.03,,,,,,,
+group,name,role,note,photo,link,scholar,citations,h_index,asof,orcid,frame
+PI,Prof. Sanggil Han,Professor,"Professional Experience: Assistant Professor, Dongguk University (2026.09 ~ present) | Assistant Professor, Incheon National University (2023.03 ~ 2026.08) | Postdoctoral Research Associate, University of Cambridge, UK (2018 ~ 2023) | Researcher, SK Hynix, Korea || Education: PhD, University of Cambridge, UK (2018) | MSc, Seoul National University, Korea (2013) | BSc, Dongguk University, Korea (2011)",img/people/sanggil-han.jpg,,https://scholar.google.com/citations?user=FKDanngAAAAJ,997,15,2026.12,https://orcid.org/0000-0001-8588-5466,
+Postdoc,"Miguel Boratto, PhD",Postdoc (Brain Pool Fellow),"Professional Experience: Brain Pool Fellow, Dongguk University (2026.09 ~ present) | Brain Pool Fellow, Incheon National University (2024.07 ~ 2026.09) | Postdoc, Sao Paulo State University, Brazil (2019.07 ~ 2024.06) | Visiting researcher, University of Cambridge, UK (2022.03 ~ 2023.02) | Postdoc, Federal University of Santa Catarina, Brazil (2018.05 ~ 2019.06) || Education: PhD, Sao Paulo State University, Brazil (2018)",img/people/miguel-boratto.jpg,,https://scholar.google.com/citations?user=pE4RVcIAAAAJ,,,,https://orcid.org/0000-0001-7055-0751,
+M.S.,Cheolwon Lee,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/cheolwon-lee.jpg,,,,,,https://orcid.org/0009-0004-7445-3798,
+M.S.,Suhyeon Jang,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/suhyeon-jang.jpg,,,,,,https://orcid.org/0009-0000-1118-2872,
+M.S.,Wongap Shin,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/wongap-shin.jpg,,,,,,https://orcid.org/0009-0009-6493-8210,
+M.S.,Seunghun Lee,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/seunghun-lee.jpg,,,,,,,
+M.S.,Yewon Jung,M.S. course,Dongguk University | Electronic and Electrical Engineering,img/people/yewon-jung.jpg,,,,,,,
+Undergrad,Chaeeun Kim,4th year,Dongguk University | Electronic and Electrical Engineering,img/people/chaeeun-kim.jpg,,,,,,,
+Undergrad,Minseop Kim,4th year,Dongguk University | Electronic and Electrical Engineering,img/people/minseop-kim.jpg,,,,,,,
+Undergrad,Taegyu Kim,3rd year,Dongguk University | Electronic and Electrical Engineering,img/people/taegyu-kim.jpg,,,,,,,
+Undergrad,Seokhwan Hong,3rd year,Dongguk University | Electronic and Electrical Engineering,img/people/seokhwan-hong.jpg,,,,,,,
+Visitor,Luke Gatecliff,Visitor,University of Cambridge: 2024.02 ~ 2024.03,,,,,,,,
