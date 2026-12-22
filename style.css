@@ -820,7 +820,7 @@ footer p{margin:0}
 .orcid:hover,.pi-links a.orcid:hover{background:#a6ce39;border-color:#a6ce39;color:#fff;text-decoration:none}
 .orcid:hover .orcid-id{background:#fff;color:#7da421}
 
-/* Research areas with a longer explanation: text beside the figure, publications below at full width */
+/* Research areas: text beside the figure, publications below at full width */
 .theme-explain h3{font:600 1.125rem/1.4 var(--body);letter-spacing:0;margin:16px 0 6px}
 .theme-explain p{font-size:1rem;line-height:1.65;color:var(--text)}
 @media (max-width:900px){.theme .theme-head{margin-bottom:24px}}
