@@ -820,14 +820,14 @@ footer p{margin:0}
 .orcid:hover,.pi-links a.orcid:hover{background:#a6ce39;border-color:#a6ce39;color:#fff;text-decoration:none}
 .orcid:hover .orcid-id{background:#fff;color:#7da421}
 
-/* Biosensors: OECT explainer beside the figure, publications below at full width */
-.oect-en h3{font:600 1.125rem/1.4 var(--body);letter-spacing:0;margin:16px 0 6px}
-.oect-en p{font-size:1rem;line-height:1.65;color:var(--text)}
-@media (max-width:900px){#biosensors .theme-fig{margin-top:24px}}
+/* Research areas with a longer explanation: text beside the figure, publications below at full width */
+.theme-explain h3{font:600 1.125rem/1.4 var(--body);letter-spacing:0;margin:16px 0 6px}
+.theme-explain p{font-size:1rem;line-height:1.65;color:var(--text)}
+@media (max-width:900px){.theme .theme-head{margin-bottom:24px}}
 @media (min-width:901px){
-  #biosensors{grid-template-rows:none}
-  #biosensors .theme-fig,#biosensors .theme-head,#biosensors::after{grid-row:1/2}
-  #biosensors .theme-head{align-self:center}
-  #biosensors h4{grid-column:1/-1;grid-row:2;margin-top:32px}
-  #biosensors .mini-pubs{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .theme.explained{grid-template-rows:none}
+  .theme.explained .theme-fig,.theme.explained .theme-head,.theme.explained::after{grid-row:1/2}
+  .theme.explained .theme-head{align-self:center}
+  .theme.explained h4{grid-column:1/-1;grid-row:2;margin-top:32px}
+  .theme.explained .mini-pubs{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
