@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioelectronic Devices Lab · Dongguk University</title>
+<meta name="description" content="Bioelectronic Devices Lab at Dongguk University. Soft transistors and sensors for wearables, implants and plants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top"><img class="brand-mark" src="img/mark.png" alt=""><span class="brand-word">Bioelectronic<br>Devices<br>Laboratory</span></a>
+  <nav>
+    <a href="research.html">Research</a>
+    <a href="news.html">News</a>
+    <a href="people.html">Members</a>
+    <a href="publications.html">Publications</a>
+    <a href="gallery.html">Gallery</a>
+    <a class="nav-cta" href="join.html">Join us</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Dongguk University · Electronic &amp; Electrical Engineering</p>
+    <h1>Bioelectronic Devices Laboratory</h1>
+    <div class="hero-bar"></div>
+  </div>
+</section>
+
+<!-- INTRO (text from the current site) -->
+<section class="intro reveal" id="intro">
+  <img class="intro-logo" src="img/logo.png" alt="Bioelectronic Devices Laboratory logo">
+  <div class="rule"></div>
+  <h2>Remarkable advances in medicine and biology have been made possible with <strong>bioelectronics</strong> - devices that bridge the worlds of living systems and electronics.</h2>
+  <p>Our recent work for sensor miniaturization allows fabrication of biosensors in various formats such as wearables and implantables, which branches out to different fields of application, ranging from <span class="hl hl-wear">wearable medical devices</span> to <span class="hl hl-neuro">neuroscience</span> <span class="nowrap">and <span class="hl hl-plant">Plantronics</span>.</span></p>
+  <p class="question">Please take a look at what we are working on now.</p>
+</section>
+
+<!-- WHAT WE DO: vision + four research areas (from the current Research page) -->
+<section class="research" id="research">
+  <div class="section-head reveal">
+    <p class="eyebrow dark">What we do</p>
+    <h2>Research</h2>
+  </div>
+  <figure class="vision reveal">
+    <figcaption><span>Vision</span>Personalized, Predictive, Preventive healthcare</figcaption>
+    <img src="img/research/vision.jpg" alt="Vision: human and plant health monitoring with sensors, continuous monitoring and preventive care">
+  </figure>
+  <div class="area-grid">
+      <a class="area-card reveal" href="research.html#biosensors" style="--c1:#f05a01;--c2:#fca601">
+        <h3>Biosensors</h3>
+        <div class="area-img"><img src="img/research/biosensors.jpg" alt="Biosensors" loading="lazy"></div>
+        <p>Sensors are based on <b>organic electrochemical transistors</b> (OECTs).</p>
+      </a>
+      <a class="area-card reveal" href="research.html#wearable" style="--c1:#fca601;--c2:#f05a01">
+        <h3>Wearable healthcare devices</h3>
+        <div class="area-img"><img src="img/research/wearable.jpg" alt="Wearable healthcare devices" loading="lazy"></div>
+        <p>We are developing a <b><i>real-time</i> health monitoring</b> platform for proactive healthcare.</p>
+      </a>
+      <a class="area-card reveal" href="research.html#plantronics" style="--c1:#2f7d4f;--c2:#a6c94a">
+        <h3>Plantronics</h3>
+        <div class="area-img"><img src="img/research/plantronics.jpg" alt="Plantronics" loading="lazy"></div>
+        <p>We are developing a <b><i>real-time</i> plant health monitoring</b> platform for precise agriculture.</p>
+      </a>
+      <a class="area-card reveal" href="research.html#treetronics" style="--c1:#5a3d1e;--c2:#2f7d4f">
+        <h3>Treetronics</h3>
+        <div class="area-img"><img src="img/research/treetronics.jpg" alt="Treetronics" loading="lazy"></div>
+        <p>We are developing Treetronics to enable an “<b>Internet of Living Things</b>” (IoLT).</p>
+      </a>
+  </div>
+  <p class="more"><a href="research.html">More on our research →</a></p>
+</section>
+
+<!-- NEWS (from sheet) -->
+<section class="news" id="news">
+  <div class="section-head reveal">
+    <p class="eyebrow dark">Lab news</p>
+    <h2>What's new</h2>
+  </div>
+  <div class="news-wrap">
+    <figure class="news-video reveal">
+      <div class="video-box"><video src="video/sbs.mp4" poster="img/video-poster-sbs.jpg" controls playsinline preload="none" title="SBS 8 News report"></video></div>
+      <figcaption>SBS 8 News · Plant health check-ups</figcaption>
+    </figure>
+    <ol class="news-list reveal" id="news-list"></ol>
+  </div>
+  <p class="more"><a href="news.html">All news →</a></p>
+</section>
+
+<!-- PEOPLE (from sheet) -->
+<section class="people" id="people">
+  <div class="section-head reveal">
+    <p class="eyebrow dark">Our team</p>
+    <h2>Members</h2>
+  </div>
+  <div class="people-grid" id="people-list"></div>
+  <p class="more"><a href="people.html">All members →</a></p>
+</section>
+
+<!-- PUBLICATIONS (from sheet) -->
+<section class="pubs" id="publications">
+  <div class="section-head reveal">
+    <p class="eyebrow dark">Publications</p>
+    <h2>Selected work</h2>
+  </div>
+  <div class="pub-filter">
+    <button class="on" data-f="featured">Highlights</button>
+    <button data-f="all">All</button>
+  </div>
+  <ol class="pub-list" id="pub-list"></ol>
+  <p class="more"><a href="publications.html">All publications →</a></p>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="reveal">
+    <h2>Join us</h2>
+    <p>We are always looking for highly-motivated students.</p>
+    <a class="btn btn-primary" href="join.html">Join the lab</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-main">
+    <div class="foot-about">
+      <p class="foot-logo"><img loading="lazy" src="img/logo.png" alt="Bioelectronic Devices Laboratory"></p>
+      <p>Division of Electronic &amp; Electrical Engineering, College of Engineering<br>Dongguk University</p>
+      <p class="foot-detail">Room 10101, New Engineering Building · 30, Pildong-ro 1-gil, Jung-gu, Seoul 04620, Republic&nbsp;of&nbsp;Korea · Tel:&nbsp;+82-2-2260-3587 · Email: hsgwsm@gmail.com · <a class="foot-map" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8F%99%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90+%EC%8B%A0%EA%B3%B5%ED%95%99%EA%B4%80" target="_blank" rel="noopener">Google Maps <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <div class="foot-acad">
+      <p class="foot-title">Academic Links</p>
+      <a href="https://scholar.google.com/citations?user=FKDanngAAAAJ" target="_blank" rel="noopener">Google Scholar Profile <span aria-hidden="true">↗</span></a>
+      <a href="https://dee.dongguk.edu/professor/list?professor_haggwa_type=PROFH_041&amp;professor_type=PROF_016#:~:text=%ED%95%9C%EC%83%81%EA%B8%B8" target="_blank" rel="noopener">Dongguk University · Prof. Sanggil Han <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>© 2026 Bioelectronic Devices Lab, Dongguk University. All rights reserved.</p>
+    <nav class="foot-links"><a href="research.html">Research</a><a href="news.html">News</a><a href="people.html">Members</a><a href="publications.html">Publications</a><a href="gallery.html">Gallery</a><a href="join.html">Join us</a></nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
