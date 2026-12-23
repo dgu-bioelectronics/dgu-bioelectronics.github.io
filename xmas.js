@@ -5,36 +5,44 @@
   document.head.append(Object.assign(document.createElement("style"), { textContent: `
     .xmas{pointer-events:none}
     .xmas-snow{position:absolute;inset:0;width:100%;height:100%}
-    .hero-inner,.page-hero-inner,footer,footer>div{position:relative}
+    .hero-inner,.page-hero-inner,.join,footer,footer>div{position:relative}
+    .join>*{position:relative;z-index:1}
+    .xmas-forest{position:absolute!important;inset:0;z-index:0!important;background:url(img/xmas-forest.webp) center bottom/max(100%,2400px) auto no-repeat}
     .xmas-garland{position:relative;z-index:2;height:0}
     .xmas-garland::before{content:"";position:absolute;left:0;right:0;top:-60px;height:110px;background:url(img/xmas-garland.svg) center top/auto 100% repeat-x}
     .xmas-foot::before{top:8px}
     .xmas-foot + footer{padding-top:104px}
-    @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-foot::before{top:6px}.xmas-foot + footer{padding-top:80px}}
+    @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-foot::before{top:6px}.xmas-foot + footer{padding-top:80px}.xmas-forest{background-size:1357px auto}}
     .editing .xmas{display:none}` }));
   const deco = (tag, name) => Object.assign(document.createElement(tag), { className: "xmas xmas-" + name, ariaHidden: "true" });
   hero.after(deco("div", "garland"));
   const footer = document.querySelector("footer");
   footer.before(deco("div", "garland xmas-foot"));
 
-  // Snow behind the text of the banner and the footer
+  // Snow behind the text of the banner and the footer; where a Join us section
+  // sits right above the footer, the footer's snow starts at its top
+  const join = document.querySelector(".join");
+  if (join) join.append(deco("div", "forest"));
   for (const area of [hero, footer]) {
     const cv = deco("canvas", "snow"), ctx = cv.getContext("2d");
     area.prepend(cv);
-    let w, h, last = 0, visible = false;
+    let w, h, up = 0, last = 0, visible = false;
     const size = () => {
+      if (join && area === footer) { up = join.offsetHeight; cv.style.cssText = `top:${-up}px;height:calc(100% + ${up}px)`; }
       w = cv.offsetWidth; h = cv.offsetHeight;
       cv.width = w * devicePixelRatio; cv.height = h * devicePixelRatio;
       ctx.scale(devicePixelRatio, devicePixelRatio); ctx.fillStyle = "#fff";
     };
-    const flakes = Array.from({ length: innerWidth > 820 ? 40 : 20 }, () => (
+    size();
+    const flakes = Array.from({ length: Math.round((innerWidth > 820 ? 40 : 20) * h / (h - up)) }, () => (
       { x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2, p: Math.random() * 7 }));
     const draw = (now, dt) => {
       ctx.clearRect(0, 0, w, h);
       for (const f of flakes) {
         f.y += (12 + f.r * 9) * dt / h;
         if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
-        ctx.globalAlpha = 0.25 + f.r * 0.18;
+        // fainter around the Join us title and button
+        ctx.globalAlpha = (0.25 + f.r * 0.18) * (f.y * h < up && Math.abs(f.x - 0.5) * w < 260 ? 0.3 : 1);
         ctx.beginPath(); ctx.arc(f.x * w + Math.sin(now / 1800 + f.p) * 12, f.y * h, f.r, 0, 7); ctx.fill();
       }
     };
