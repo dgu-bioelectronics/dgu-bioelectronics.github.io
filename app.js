@@ -36,7 +36,7 @@ const render = () => Promise.all(views.map(f => f())).then(observe);
 const LAB_ALUMNI = ["Taegyu Lee"];
 let labNames = [];
 const loadPubs = () => Promise.all([load("Members"), load("Publications")]).then(([ms, pubs]) => {
-  labNames = [...ms.map(m => m.name.replace(/,.*$/, "").trim().split(/\s+/)), ...LAB_ALUMNI.map(n => n.split(/\s+/))]
+  labNames = [...ms.map(m => m.name.replace(/^Prof\.\s+|,.*$/g, "").trim().split(/\s+/)), ...LAB_ALUMNI.map(n => n.split(/\s+/))]
     .filter(w => w.length > 1).map(w => [w[0][0], w[w.length - 1]]);
   return [ms, pubs];
 });
