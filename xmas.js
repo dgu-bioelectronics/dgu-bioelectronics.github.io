@@ -6,14 +6,15 @@
     .xmas{pointer-events:none}
     .xmas-snow{position:absolute;inset:0;width:100%;height:100%}
     .hero-inner,.page-hero-inner{position:relative}
-    .xmas-garland,.xmas-sprig{position:relative;z-index:2;height:0}
+    .xmas-garland{position:relative;z-index:2;height:0}
     .xmas-garland::before{content:"";position:absolute;left:0;right:0;top:-60px;height:110px;background:url(img/xmas-garland.svg) center top/auto 100% repeat-x}
-    .xmas-sprig::before{content:"";position:absolute;left:50%;top:-8px;width:220px;height:62px;margin-left:-110px;background:url(img/xmas-sprig.svg) center/contain no-repeat}
-    @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-sprig::before{top:-6px;width:170px;height:48px;margin-left:-85px}}
+    .xmas-foot::before{top:8px}
+    .xmas-foot + footer{padding-top:104px}
+    @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-foot::before{top:6px}.xmas-foot + footer{padding-top:80px}}
     .editing .xmas{display:none}` }));
   const deco = (tag, name) => Object.assign(document.createElement(tag), { className: "xmas xmas-" + name, ariaHidden: "true" });
   hero.after(deco("div", "garland"));
-  document.querySelector("footer").before(deco("div", "sprig"));
+  document.querySelector("footer").before(deco("div", "garland xmas-foot"));
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = deco("canvas", "snow"), ctx = cv.getContext("2d");
