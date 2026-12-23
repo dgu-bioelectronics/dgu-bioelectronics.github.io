@@ -7,12 +7,12 @@
     .xmas-snow{position:absolute;inset:0;width:100%;height:100%}
     .hero-inner,.page-hero-inner,.join,footer,footer>div{position:relative}
     .join>*{position:relative;z-index:1}
-    .xmas-forest{position:absolute!important;inset:0;z-index:0!important;background:url(img/xmas-forest.webp) center bottom/max(100%,2400px) auto no-repeat}
+    .xmas-trees{position:absolute!important;right:3vw;bottom:0;z-index:0!important;width:300px;aspect-ratio:24/17;background:url(img/xmas-trees.webp) center/contain no-repeat}
     .xmas-garland{position:relative;z-index:2;height:0}
     .xmas-garland::before{content:"";position:absolute;left:0;right:0;top:-60px;height:110px;background:url(img/xmas-garland.svg) center top/auto 100% repeat-x}
     .xmas-foot::before{top:8px}
     .xmas-foot + footer{padding-top:104px}
-    @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-foot::before{top:6px}.xmas-foot + footer{padding-top:80px}.xmas-forest{background-size:1357px auto}}
+    @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-foot::before{top:6px}.xmas-foot + footer{padding-top:80px}.xmas-trees{right:4px;width:84px}}
     .editing .xmas{display:none}` }));
   const deco = (tag, name) => Object.assign(document.createElement(tag), { className: "xmas xmas-" + name, ariaHidden: "true" });
   hero.after(deco("div", "garland"));
@@ -22,7 +22,7 @@
   // Snow behind the text of the banner and the footer; where a Join us section
   // sits right above the footer, the footer's snow starts at its top
   const join = document.querySelector(".join");
-  if (join) join.append(deco("div", "forest"));
+  if (join) join.append(deco("div", "trees"));
   for (const area of [hero, footer]) {
     const cv = deco("canvas", "snow"), ctx = cv.getContext("2d");
     area.prepend(cv);
