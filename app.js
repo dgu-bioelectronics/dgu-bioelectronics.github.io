@@ -1,6 +1,6 @@
 /* ===== Content source: data/*.csv (edit mode replaces the cache with the GitHub copy) ===== */
 const cache = {};
-const load = tab => cache[tab] ||= fetch(`data/${tab.toLowerCase()}.csv`).then(r => r.text()).then(parseCSV);
+const load = tab => cache[tab] ||= fetch(`data/${tab.toLowerCase()}.csv`, { cache: "no-cache" }).then(r => r.text()).then(parseCSV);
 
 // Minimal CSV parser (handles quotes, commas and newlines inside quotes)
 function parseCSV(text) {
