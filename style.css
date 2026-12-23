@@ -648,11 +648,10 @@ section.research,section.news,section.people,section.pubs{padding-top:clamp(40px
 .email-line{margin:auto 0}
 /* Impact factor tag next to the journal */
 .pub-if{font-style:normal;display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid #d9cfbd;border-radius:4px;font-size:.85rem;font-weight:600;color:#7a4a12;background:#fbf6ec;vertical-align:1px;white-space:nowrap}
-/* DOI link + open access tag */
+/* DOI link */
 .pub-links{margin-top:6px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .pub-links a{color:var(--coral-ink);font-weight:600;text-decoration:none}
 .pub-links a:hover{text-decoration:underline}
-.pub-oa{font-size:.8rem;font-weight:600;color:#23704a;background:#e7f3ec;border-radius:4px;padding:1px 8px}
 .pub-title a{color:inherit;text-decoration:none}
 .pub-title a:hover{text-decoration:underline}
 /* Publications hero: citation stats */
@@ -742,7 +741,7 @@ footer p{margin:0}
 .person .note,.member .note{font-size:.9375rem}
 .pi-block li,.member li{font-size:.9375rem}
 .badge{font-size:.8125rem}
-.pub-if,.pub-oa{font-size:.875rem}
+.pub-if{font-size:.875rem}
 .pub-links{font-size:.9375rem}
 .mini-pubs b{font-size:.9375rem}
 .year-chips button,.pub-filter button{font-size:.9375rem}
