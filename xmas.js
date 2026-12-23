@@ -1,4 +1,4 @@
-/* ===== Christmas decorations: app.js loads this file only in December (Korean time) ===== */
+/* ===== Christmas decorations: app.js loads this file only in December and January (Korean time) ===== */
 (() => {
   const hero = document.querySelector(".hero,.page-hero");
   if (!hero) return;
