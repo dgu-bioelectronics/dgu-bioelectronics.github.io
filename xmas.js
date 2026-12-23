@@ -16,7 +16,6 @@
   hero.after(deco("div", "garland"));
   document.querySelector("footer").before(deco("div", "garland xmas-foot"));
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = deco("canvas", "snow"), ctx = cv.getContext("2d");
   hero.prepend(cv);
   let w, h, last = 0, visible = false;
@@ -25,12 +24,9 @@
     cv.width = w * devicePixelRatio; cv.height = h * devicePixelRatio;
     ctx.scale(devicePixelRatio, devicePixelRatio); ctx.fillStyle = "#fff";
   };
-  addEventListener("resize", size); size();
   const flakes = Array.from({ length: innerWidth > 820 ? 40 : 20 }, () => (
     { x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2, p: Math.random() * 7 }));
-  function frame(now) {
-    if (!visible) return;
-    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  const draw = (now, dt) => {
     ctx.clearRect(0, 0, w, h);
     for (const f of flakes) {
       f.y += (12 + f.r * 9) * dt / h;
@@ -38,6 +34,14 @@
       ctx.globalAlpha = 0.25 + f.r * 0.18;
       ctx.beginPath(); ctx.arc(f.x * w + Math.sin(now / 1800 + f.p) * 12, f.y * h, f.r, 0, 7); ctx.fill();
     }
+  };
+  const fit = () => { size(); draw(last, 0); };
+  addEventListener("resize", fit); fit();
+  if (still) return; // reduced motion (set in app.js): the flakes stay where they are
+
+  function frame(now) {
+    if (!visible) return;
+    draw(now, Math.min((now - last) / 1000, 0.05)); last = now;
     requestAnimationFrame(frame);
   }
   // Draw only while the banner is on screen
