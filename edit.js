@@ -19,7 +19,7 @@ const FIELDS = {
     ["citations", "인용 수 (교수님만)"], ["h_index", "h-index (교수님만)"], ["asof", "인용 수 기준 시점 (예: 2026.12)"]],
   Publications: [["year", "연도", "number", 1], ["title", "논문 제목", "", 1], ["authors", "저자 (쉼표로 구분, 교신저자는 *)", "", 1],
     ["journal", "저널, 권, 페이지 (예: Advanced Science 12, e04283)"], ["if", "Impact factor"], ["doi", "DOI (예: 10.1002/advs.202504283)"],
-    ["link", "링크 (DOI가 없을 때만)"], ["oa", "오픈 액세스", "check"], ["featured", "대표 논문 (Highlights에 보여요)", "check"]],
+    ["link", "링크 (DOI가 없을 때만)"], ["featured", "대표 논문 (Highlights에 보여요)", "check"]],
   Gallery: [["photo", "사진", "photo", 1], ["date", "날짜", "date", 1], ["caption", "설명", "area"]],
 };
 const HELP = { note: "한 줄에 하나씩 써요. 빈 줄로 묶음을 나누고, 묶음 첫 줄을 \"제목: 내용\"으로 쓰면 제목이 붙어요." };

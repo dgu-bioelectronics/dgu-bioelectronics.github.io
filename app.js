@@ -72,7 +72,7 @@ view("people-list", async () => {
     </div>`).join("");
 });
 
-const pubLinks = p => p.doi ? `<p class="pub-links"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI: ${esc(p.doi)}</a>${p.oa ? '<span class="pub-oa">Open access</span>' : ""}</p>` : "";
+const pubLinks = p => p.doi ? `<p class="pub-links"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI: ${esc(p.doi)}</a></p>` : "";
 const pubTitle = p => (p.link || p.doi) ? `<a href="${esc(p.link || "https://doi.org/" + p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title);
 let pubFilter = "featured";
 view("pub-list", async () => {
