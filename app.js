@@ -286,3 +286,7 @@ addEventListener("hashchange", () => wantsEdit() && startEdit());
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener("resize", fit);
 })();
+
+// Christmas decorations, December only (Korean time)
+if (new Date().toLocaleString("en", { timeZone: "Asia/Seoul", month: "numeric" }) === "12")
+  document.body.append(Object.assign(document.createElement("script"), { src: "xmas.js" }));
