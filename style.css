@@ -923,14 +923,15 @@ footer p{margin:0}
   /* logo as high as the other sections' titles; the free height is shared out by these parts,
      larger beside the logo and the headline, smaller between the smaller texts */
   .snap body>section.intro{display:grid;justify-items:center;padding-block:var(--nav) 0;
-    grid-template-rows:.6fr auto .75fr auto .95fr auto .75fr auto .55fr auto 1.3fr}
+    grid-template-rows:.6fr auto .95fr auto .7fr auto .7fr auto .55fr auto 1.3fr}
   .snap .intro>*{margin-block:0}
   .snap .intro>:nth-child(1){grid-row:2}
-  .snap .intro>:nth-child(2){grid-row:4}
-  .snap .intro>:nth-child(3){grid-row:6}
+  .snap .intro>:nth-child(2){grid-row:6;width:calc(var(--logo)*2.85)} /* the line: under the headline, as wide as the logo */
+  .snap .intro>:nth-child(3){grid-row:4}
   .snap .intro>:nth-child(4){grid-row:8}
   .snap .intro>:nth-child(5){grid-row:10}
-  .snap .intro-logo{width:auto;height:clamp(90px,17svh,230px)}
+  .snap .intro{--logo:clamp(90px,17svh,230px)}
+  .snap .intro-logo{width:auto;height:var(--logo)}
   /* space above the title : below it : at the bottom = .6 : 1 : 1.3 on every section and window size
      (each part starts from that share of --gap and grows by the same share; --z undoes the zoom on big screens) */
   .snap body>section:has(>.section-head){padding-top:var(--nav);padding-bottom:0}
@@ -957,9 +958,13 @@ footer p{margin:0}
   .snap .topic h3 button{font-size:clamp(1.25rem,2.6svh,1.9rem);padding:clamp(12px,2svh,26px) 0}
   .snap .topic-body p{font-size:clamp(1.05rem,2svh,1.4rem)}
   .snap .topic-body img{height:clamp(120px,100svh - 660px,320px);aspect-ratio:auto;object-fit:contain;object-position:left}
-  .snap .vision{max-width:min(88vw,2100px,max(820px,(100svh - 290px)*2.4));margin-bottom:0}
-  .snap .vision figcaption{font-size:clamp(1.4rem,3.2svh,2.7rem)}
-  .snap .vision-steps p{font-size:clamp(1.1rem,2.5svh,2.1rem)}
+  /* the vision card fills the window: as wide as it, with figures as tall as the height leaves */
+  .snap .vision{max-width:min(92vw,2400px,max(860px,(100svh - 350px)*4.8));margin-bottom:0}
+  .snap .vision figcaption{font-size:clamp(1.4rem,3.4svh,2.9rem);padding-block:clamp(14px,2.4svh,34px)}
+  .snap .vision-steps{--arrow:clamp(34px,5svh,64px);grid-template-columns:1fr var(--arrow) 1fr var(--arrow) 1fr;align-items:end;padding-block:clamp(18px,5svh,72px)}
+  .snap .vision-steps p{min-height:0;margin-bottom:clamp(8px,2svh,32px);font-size:clamp(1.15rem,min(3svh,1.3vw),2.4rem)}
+  .snap .vision-steps div svg{max-height:max(150px,100svh - 350px)}
+  .snap .vision-steps .go{align-self:center}
 
   .snap .news-list li{padding:clamp(8px,1.6svh,24px) 0}
   .snap .news-video .video-box{max-width:calc((100svh - 330px)*16/9)}
