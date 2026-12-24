@@ -923,11 +923,11 @@ footer p{margin:0}
   /* logo as high as the other sections' titles; the free height is shared out by these parts,
      larger beside the logo and the headline, smaller between the smaller texts */
   .snap body>section.intro{display:grid;justify-items:center;padding-block:var(--nav) 0;
-    grid-template-rows:.6fr auto .95fr auto .7fr auto .7fr auto .55fr auto 1.3fr}
+    grid-template-rows:.6fr auto .35fr auto 1fr auto .75fr auto .55fr auto 1.3fr}
   .snap .intro>*{margin-block:0}
   .snap .intro>:nth-child(1){grid-row:2}
-  .snap .intro>:nth-child(2){grid-row:6;width:calc(var(--logo)*2.85)} /* the line: under the headline, as wide as the logo */
-  .snap .intro>:nth-child(3){grid-row:4}
+  .snap .intro>:nth-child(2){grid-row:4;width:calc(var(--logo)*2.85)} /* the line: close under the logo and as wide */
+  .snap .intro>:nth-child(3){grid-row:6}
   .snap .intro>:nth-child(4){grid-row:8}
   .snap .intro>:nth-child(5){grid-row:10}
   .snap .intro{--logo:clamp(90px,17svh,230px)}
