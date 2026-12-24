@@ -1,4 +1,4 @@
-/* ===== Home page: animated research figures (SVG) =====
+/* ===== Home and Research pages: animated research figures (SVG) =====
  * Schematic drawings, not measured data. Each figure plays only while it is on screen;
  * with "reduce motion" switched on, it shows one still frame. */
 (() => {
@@ -49,11 +49,14 @@
       ${trace("tr-oect", steps, 266, 430, 378, 90, T)}`);
   };
 
+  // One row of readings on a phone, appearing one after another
+  const dots = (color, y, vals, x = 503) => vals.map((v, i) => `<rect x="${x + i * 14}" y="${y - v}" width="7" height="15" rx="3.500" fill="${color}" opacity="0">
+      <animate attributeName="opacity" dur="8s" ${loop} values="0;0;1;1;0" keyTimes="0;${.08 + i * .06};${.1 + i * .06};.95;1"/></rect>`).join("");
+  const drop = "M0 -11C7 -2 9 2 9 5A9 9 0 0 1 -9 5C-9 2 -7 -2 0 -11Z";
+
   /* --- Wearable: sweat rises from the glands into a skin patch, readings appear on a phone --- */
   const wearable = () => {
-    const T = 8, glands = [120, 220, 320];
-    const dots = (color, y, vals) => vals.map((v, i) => `<rect x="${503 + i * 14}" y="${y - v}" width="7" height="15" rx="3.500" fill="${color}" opacity="0">
-      <animate attributeName="opacity" dur="${T}s" ${loop} values="0;0;1;1;0" keyTimes="0;${.08 + i * .06};${.1 + i * .06};.95;1"/></rect>`).join("");
+    const glands = [120, 220, 320];
     return svg("Wearable patch: sweat from the skin reaches a flexible sensor and ion readings appear on a phone", `
       <rect width="720" height="540" fill="#fbf3ea"/>
       <clipPath id="arm"><circle cx="150" cy="132" r="104"/></clipPath>
@@ -67,7 +70,7 @@
       <path d="M60 336V316Q60 300 76 300H384Q400 300 400 316V336Q230 324 60 336Z" fill="#bfe0ef"/>
       <rect x="60" y="286" width="340" height="18" rx="9" fill="${C.kapton}"/><rect x="296" y="268" width="84" height="22" rx="5" fill="${C.ink}"/>
       <path d="M84 295H296" stroke="#ffe09a" stroke-width="4"/>
-      ${glands.flatMap((g, i) => range(3).map(k => `<path d="M0 -11C7 -2 9 2 9 5A9 9 0 0 1 -9 5C-9 2 -7 -2 0 -11Z" fill="#3a97c9" opacity="0">
+      ${glands.flatMap((g, i) => range(3).map(k => `<path d="${drop}" fill="#3a97c9" opacity="0">
         <animateMotion dur="3.6s" begin="${-(i * .5 + k * 1.2)}s" ${loop} path="M${g} 458C${g} 440 ${g + 14} 390 ${g} 362L${g} 322"/>
         <animate attributeName="opacity" dur="3.6s" begin="${-(i * .5 + k * 1.2)}s" ${loop} values="0;1;1;0" keyTimes="0;.1;.88;1"/></path>`)).join("")}
       ${range(3).map(i => pulse("M90 295H296", 2.4, { begin: -i * .8, width: 5, color: "#fff" })).join("")}
@@ -145,17 +148,27 @@
   };
 
   /* --- Vision: people and plants are measured, watched continuously, and cared for early --- */
-  const round = (x, id, bg, body, text) => `<clipPath id="${id}"><circle r="80"/></clipPath><g transform="translate(${x} 104)"><circle r="80" fill="${bg}"/><g clip-path="url(#${id})">${body}</g></g>${label(x, 222, text, 'text-anchor="middle"')}`;
   const bust = (skin, clothes, more) => `<path d="M-66 90C-66 40 -44 34 -14 28H14C44 34 66 40 66 90Z" fill="${clothes}"/><path d="M-12 8H12V30Q0 42 -12 30Z" fill="${skin}"/><path d="M-12 14Q0 24 12 14V20Q0 30 -12 20Z" fill="#000" opacity=".12"/>
     <ellipse cy="-14" rx="25" ry="29" fill="${skin}"/><g fill="${C.ink}"><circle cx="-9" cy="-14" r="2.6"/><circle cx="9" cy="-14" r="2.6"/></g><path d="M-8 0Q0 7 8 0" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round"/>${more}`;
+  const portraits = {
+    human: ["Human", "#dcecf5", bust("#eab793", "#3a7ca5", `<path d="M-26 -14C-32 -50 -8 -52 4 -48C26 -50 30 -30 26 -14C22 -26 14 -32 4 -32C-10 -30 -20 -28 -26 -14Z" fill="#3a2a20"/>
+      <g transform="translate(42 58) rotate(18)"><rect x="-15" y="-11" width="30" height="22" rx="5" fill="#fff"/><path d="M-10 -5H3M-10 0H3M-10 5H3" stroke="${C.gold}" stroke-width="2.6"/><rect x="2" y="-7" width="9" height="14" rx="2" fill="${C.ink}"/></g>`)],
+    plant: ["Plant", "#e6f1e0", `<path d="M-90 46Q0 36 90 46V90H-90Z" fill="#6b4a33"/><path d="M0 52C-4 10 4 -20 0 -44" fill="none" stroke="${C.stem}" stroke-width="10" stroke-linecap="round"/>
+      ${leaf(0, 14, 200, .36, "#4da56b")}${leaf(0, -16, 190, .4)}${leaf(1, -24, -24, .36, "#4da56b")}${leaf(0, -42, -118, .34)}${leaf(0, -42, -58, .32, "#5cb377")}
+      <path d="M0 14L16 8V20Z" fill="${C.kapton}"/><rect x="14" y="6" width="18" height="16" fill="#e8a53a"/><rect x="30" y="3" width="13" height="22" rx="2" fill="${C.ink}"/><rect x="43" y="7" width="44" height="14" fill="${C.kapton}"/>`],
+    doctor: ["Doctor", "#fbe6d6", bust("#f0c3a0", "#fff", `<path d="M-14 28L0 52L14 28L20 30L4 90H-4L-20 30Z" fill="#5b8fc4"/><path d="M-20 31L-4 90M20 31L4 90" stroke="#cfd6dc" stroke-width="2.5"/>
+      <path d="M-22 32C-24 56 -16 66 -16 66M22 32C24 50 22 56 22 60" fill="none" stroke="${C.ink}" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="65" r="6" fill="${C.ink}"/>
+      <path d="M-26 6C-36 -20 -30 -48 0 -48S36 -20 26 6C26 -10 22 -24 10 -30C-4 -24 -20 -24 -24 -12C-26 -4 -25 0 -26 6Z" fill="#6b3f2a"/>`)],
+    farmer: ["Farmer", "#dff0f7", `<path d="M-90 40Q0 26 90 40V90H-90Z" fill="#8bb878"/>` + bust("#a9683f", "#e9a820", `<path d="M-30 90V60H30V90ZM-28 62L-24 32H-16L-14 62ZM28 62L24 32H16L14 62Z" fill="#2d6f73"/>
+      <path d="M-22 -30C-22 -62 22 -62 22 -30Z" fill="#d9b06a"/><ellipse cy="-30" rx="46" ry="8" fill="#c99a52"/><path d="M-22 -34Q0 -28 22 -34" fill="none" stroke="#8a5a36" stroke-width="4"/>
+      <g transform="translate(26 62) rotate(-10)"><rect x="-22" y="-16" width="44" height="32" rx="4" fill="${C.ink}"/><rect x="-18" y="-12" width="36" height="24" rx="2" fill="#fff"/><path d="M-14 4L-6 -4L2 2L13 -7" fill="none" stroke="#2f7d4f" stroke-width="3"/></g>`)],
+  };
+  const round = (x, id, y = 104, scale = 1, below = 222) => { const [name, bg, body] = portraits[id]; return `<clipPath id="v-${id}"><circle r="80"/></clipPath><g transform="translate(${x} ${y}) scale(${scale})"><circle r="80" fill="${bg}"/><g clip-path="url(#v-${id})">${body}</g></g>${label(x, below, name, 'text-anchor="middle"')}`; };
   // Radio waves leaving a sensor
   const waves = (x, y) => range(3).map(i => `<path transform="translate(${x} ${y}) rotate(-45)" d="M${9 + i * 8} ${-8 - i * 5}Q${15 + i * 10} 0 ${9 + i * 8} ${8 + i * 5}" fill="none" stroke="${C.ion}" stroke-width="4" stroke-linecap="round" opacity=".15"><animate attributeName="opacity" dur="2.4s" begin="${i * .3 - 2.4}s" ${loop} values=".15;1;.15;.15" keyTimes="0;.2;.55;1"/></path>`).join("");
   const sense = () => svg("A person wearing a sensor patch and a plant with a sensor in its stem", `
-    ${round(92, "v-human", "#dcecf5", bust("#eab793", "#3a7ca5", `<path d="M-26 -14C-32 -50 -8 -52 4 -48C26 -50 30 -30 26 -14C22 -26 14 -32 4 -32C-10 -30 -20 -28 -26 -14Z" fill="#3a2a20"/>
-      <g transform="translate(42 58) rotate(18)"><rect x="-15" y="-11" width="30" height="22" rx="5" fill="#fff"/><path d="M-10 -5H3M-10 0H3M-10 5H3" stroke="${C.gold}" stroke-width="2.6"/><rect x="2" y="-7" width="9" height="14" rx="2" fill="${C.ink}"/></g>`), "Human")}
-    ${round(268, "v-plant", "#e6f1e0", `<path d="M-90 46Q0 36 90 46V90H-90Z" fill="#6b4a33"/><path d="M0 52C-4 10 4 -20 0 -44" fill="none" stroke="${C.stem}" stroke-width="10" stroke-linecap="round"/>
-      ${leaf(0, 14, 200, .36, "#4da56b")}${leaf(0, -16, 190, .4)}${leaf(1, -24, -24, .36, "#4da56b")}${leaf(0, -42, -118, .34)}${leaf(0, -42, -58, .32, "#5cb377")}
-      <path d="M0 14L16 8V20Z" fill="${C.kapton}"/><rect x="14" y="6" width="18" height="16" fill="#e8a53a"/><rect x="30" y="3" width="13" height="22" rx="2" fill="${C.ink}"/><rect x="43" y="7" width="44" height="14" fill="${C.kapton}"/>`, "Plant")}
+    ${round(92, "human")}
+    ${round(268, "plant")}
     ${waves(146, 146)}${waves(306, 104)}`, "360 256");
   const beat = "h20l6 -8l7 8h7l6 -26l8 40l7 -14h19", rise = "c14 -30 26 -30 40 0s26 30 40 0";
   // The same data, summed up more and more: raw signals (Mins), a trend (Hours), one bar per day (Days)
@@ -179,16 +192,51 @@
   };
   const tick = (x, y, begin) => `<g transform="translate(${x} ${y})"><circle r="17" fill="#2f7d4f" stroke="#fff" stroke-width="4"/><path d="M-7 0L-2 6L8 -6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="10" stroke-dasharray="10 20"><animate attributeName="stroke-dashoffset" dur="5s" begin="${begin}s" ${loop} values="10;0;0;-10" keyTimes="0;.12;.88;1"/></path></g>`;
   const care = () => svg("A doctor and a farmer act early", `
-    ${round(92, "v-doctor", "#fbe6d6", bust("#f0c3a0", "#fff", `<path d="M-14 28L0 52L14 28L20 30L4 90H-4L-20 30Z" fill="#5b8fc4"/><path d="M-20 31L-4 90M20 31L4 90" stroke="#cfd6dc" stroke-width="2.5"/>
-      <path d="M-22 32C-24 56 -16 66 -16 66M22 32C24 50 22 56 22 60" fill="none" stroke="${C.ink}" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="65" r="6" fill="${C.ink}"/>
-      <path d="M-26 6C-36 -20 -30 -48 0 -48S36 -20 26 6C26 -10 22 -24 10 -30C-4 -24 -20 -24 -24 -12C-26 -4 -25 0 -26 6Z" fill="#6b3f2a"/>`), "Doctor")}
-    ${round(268, "v-farmer", "#dff0f7", `<path d="M-90 40Q0 26 90 40V90H-90Z" fill="#8bb878"/>` + bust("#a9683f", "#e9a820", `<path d="M-30 90V60H30V90ZM-28 62L-24 32H-16L-14 62ZM28 62L24 32H16L14 62Z" fill="#2d6f73"/>
-      <path d="M-22 -30C-22 -62 22 -62 22 -30Z" fill="#d9b06a"/><ellipse cy="-30" rx="46" ry="8" fill="#c99a52"/><path d="M-22 -34Q0 -28 22 -34" fill="none" stroke="#8a5a36" stroke-width="4"/>
-      <g transform="translate(26 62) rotate(-10)"><rect x="-22" y="-16" width="44" height="32" rx="4" fill="${C.ink}"/><rect x="-18" y="-12" width="36" height="24" rx="2" fill="#fff"/><path d="M-14 4L-6 -4L2 2L13 -7" fill="none" stroke="#2f7d4f" stroke-width="3"/></g>`), "Farmer")}
+    ${round(92, "doctor")}
+    ${round(268, "farmer")}
     ${tick(150, 44, -4)}${tick(326, 44, -3.4)}`, "360 256");
 
+  /* --- Research page: the same vision in more detail --- */
+  // A portrait with a close-up of its sensor; (x, y) = where the sensor sits on the portrait
+  const closeUp = (name, id, x, y, text, body) => svg(name, `${round(96, id, 98, 1.125, 220)}
+    <circle cx="${x}" cy="${y}" r="26" fill="none" stroke="${C.ink}" stroke-width="2.5"/><path d="M${x} ${y - 26}L262 23M${x} ${y + 26}L262 173" stroke="${C.ink}" stroke-width="2" stroke-dasharray="6 6"/>
+    <clipPath id="z-${id}"><circle r="74"/></clipPath><g transform="translate(270 98)"><circle r="76" fill="#fff"/><g clip-path="url(#z-${id})">${body}</g><circle r="75" fill="none" stroke="${C.ink}" stroke-width="2.5"/></g>
+    ${waves(324, 44)}${label(270, 220, text, 'text-anchor="middle" class="sm"')}`, "360 236");
+  const humanSensor = () => closeUp("A person wearing a sensor patch; the close-up shows sweat rising from the skin into the sensor", "human", 143, 163, "Wearable sensor", `
+    <rect x="-80" y="-80" width="160" height="160" fill="#fbf3ea"/><path d="M-80 16Q0 4 80 16V80H-80Z" fill="#f3c7a5"/><path d="M-80 46Q0 34 80 46V80H-80Z" fill="#e8ae88"/>
+    <path d="M-54 14V2Q-54 -6 -46 -6H46Q54 -6 54 2V14Q0 6 -54 14Z" fill="#bfe0ef"/><rect x="-54" y="-18" width="108" height="14" rx="7" fill="${C.kapton}"/><path d="M-44 -11H16" stroke="#ffe09a" stroke-width="4"/><rect x="14" y="-34" width="32" height="20" rx="4" fill="${C.ink}"/>
+    ${[-34, 0, 34].flatMap((g, i) => range(2).map(k => `<path d="${drop}" fill="#3a97c9" opacity="0"><animateMotion dur="3.6s" begin="${-(i * .6 + k * 1.8)}s" ${loop} path="M${g} 82V8"/><animate attributeName="opacity" dur="3.6s" begin="${-(i * .6 + k * 1.8)}s" ${loop} values="0;1;1;0" keyTimes="0;.1;.88;1"/></path>`)).join("")}
+    ${pulse("M-44 -11H16", 1.8, { color: "#fff", width: 4, len: 14 })}`);
+  const plantSensor = () => closeUp("A plant with a sensor in its stem; the close-up shows ions rising past the sensor", "plant", 122, 112, "Sensor in the stem", `
+    <rect x="-80" y="-80" width="160" height="160" fill="#eef5ea"/><path d="M-26 -80V80" stroke="${C.stem}" stroke-width="52"/><path d="M-26 -80V80" stroke="#a9d9a6" stroke-width="28"/>
+    <path d="M-26 0L10 -12V12Z" fill="${C.kapton}"/><rect x="6" y="-18" width="26" height="36" fill="#e8a53a"/><path d="M-22 0H32" stroke="#fff0c4" stroke-width="3"/><rect x="30" y="-25" width="24" height="50" rx="3" fill="${C.ink}"/><rect x="54" y="-15" width="30" height="30" fill="${C.kapton}"/>
+    ${range(4).map(i => ion(`M${i % 2 ? -34 : -18} 90V-90`, 4, { begin: -i, color: i % 2 ? "#0f8f86" : C.ion })).join("")}`);
+  // Phone with the four readings; below it the same signal over minutes, hours and days
+  const readings = () => {
+    const T = 12, x = [34, 140, 246];
+    const hours = t => 392 - 24 * Math.sin(t / 88 * Math.PI) + 5 * Math.sin(t / 9);
+    return svg("A phone shows sodium, potassium, pH and glucose readings; the signals are followed over minutes, hours and days", `
+    <rect x="66" y="4" width="228" height="304" rx="30" fill="${C.ink}"/><rect x="76" y="14" width="208" height="284" rx="21" fill="#fff"/>
+    ${[["Sodium Na⁺", "#a85d00", "#f39a1d", [4, 2, 0, 3, 8, 6, 5, 9, 12, 14, 15, 16]], ["Potassium K⁺", "#d3124f", "#ef2560", [8, 12, 16, 15, 13, 11, 10, 7, 5, 4, 2, 0]],
+       ["pH", "#2f7d4f", "#43a868", [7, 8, 7, 6, 7, 8, 8, 7, 6, 7, 7, 8]], ["Glucose", "#2b6fa8", "#4a90cc", [0, 2, 5, 10, 14, 16, 14, 11, 8, 6, 4, 3]]]
+      .map(([name, ink, color, vals], i) => `${label(98, 45 + i * 69, name, `class="sm" fill="${ink}"`)}${dots(color, 71 + i * 69, vals, 98)}${i ? `<path d="M90 ${21 + i * 69}H270" stroke="#e4e0d8" stroke-width="2"/>` : ""}`).join("")}
+    <path d="M180 316V338M172 330L180 338L188 330" fill="none" stroke="${C.ion}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 350V436H124l5 -8l6 16l5 -8H230l5 -8l6 16l5 -8H342" fill="none" stroke="#a9a397" stroke-width="2.5" stroke-linejoin="round"/>
+    <clipPath id="v-time"><rect x="24" y="344" width="0" height="92"><animate attributeName="width" dur="${T}s" ${loop} values="0;318;318" keyTimes="0;.5;1"/></rect></clipPath>
+    <g clip-path="url(#v-time)" fill="none" stroke="${C.ion}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M${x[0]} 402h10l5 -7l6 7h5l5 -26l7 40l6 -14h10l5 -7l6 7h4l5 -26l7 40l4 -14"/>
+      <path d="M${range(23).map(k => `${x[1] + k * 4} ${hours(k * 4).toFixed(1)}`).join("L")}"/>${[34, 38, 33, 40, 44, 39, 35].map((h, i) => `<rect x="${x[2] + 2 + i * 13}" y="${434 - h}" width="8" height="${h}" rx="3" fill="${C.ion}" stroke="none"/>`).join("")}</g>
+    ${["Mins", "Hours", "Days"].map((t, i) => label(x[i] + 46, 466, t, 'text-anchor="middle" class="sm"')).join("")}`, "360 472");
+  };
+  // A portrait with a chart: the signal starts to drop, someone acts, and it recovers
+  const early = (name, id, begin) => svg(name, `${round(96, id, 98, 1.125, 220)}
+    <rect x="206" y="42" width="144" height="112" rx="16" fill="#fff" stroke="#d9d4c8" stroke-width="2.5"/><path d="M222 74H334" stroke="#a9d3b7" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M222 74C240 72 252 82 270 112" fill="none" stroke="${C.ion}" stroke-width="5" stroke-linecap="round"/><path d="M270 112C286 136 298 78 334 74" fill="none" stroke="#2f7d4f" stroke-width="5" stroke-linecap="round"/>
+    ${tick(274, 118, begin)}`, "360 236");
+  const doctor = () => early("A doctor sees an early change in the signal and acts on it", "doctor", -4);
+  const farmer = () => early("A farmer sees an early change in the signal and acts on it", "farmer", -3.4);
+
   /* --- Put the figures on the page --- */
-  const figures = { biosensors, wearable, plantronics, treetronics, sense, monitor, care };
+  const figures = { biosensors, wearable, plantronics, treetronics, sense, monitor, care, humanSensor, plantSensor, readings, doctor, farmer };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations()));
   const put = (box, html) => {
@@ -197,6 +245,8 @@
     if (still) { s.setCurrentTime(6); s.pauseAnimations(); } else seen.observe(s);
   };
   document.querySelectorAll("[data-figure]").forEach(f => put(f, figures[f.dataset.figure]()));
+
+  if (!document.querySelector(".hero-photos")) return; // the rest is for the home page only
 
   /* --- Banner photos take turns; clicking the photo shows the next one and restarts the 6 seconds --- */
   const photos = [...document.querySelectorAll(".hero-photos div")];
