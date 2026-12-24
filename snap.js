@@ -14,7 +14,8 @@
     last = now; prev = size;
     if (same) return e.preventDefault();
 
-    const i = panels.findLastIndex(p => p.getBoundingClientRect().top <= innerHeight / 2);
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4; // the last section is lower than the window
+    const i = atEnd ? panels.length - 1 : panels.findLastIndex(p => p.getBoundingClientRect().top <= innerHeight / 2);
     const box = panels[i].getBoundingClientRect();
     const rest = down ? box.bottom - innerHeight : -box.top; // part of this section not seen yet
     e.preventDefault();
