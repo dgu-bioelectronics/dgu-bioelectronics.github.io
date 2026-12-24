@@ -733,6 +733,17 @@ footer p{margin:0}
 .ed-box.round{width:110px;height:110px;border-radius:50%}
 .ed-frame .ed-zoom{display:flex;align-items:center;gap:10px}
 .ed-frame .ed-reset{justify-self:start}
+.ed-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ed-tiles div{display:grid;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:.85rem;color:var(--muted)}
+.ed-tiles b{font-size:1.6rem;line-height:1.3;color:var(--ink)}
+.ed-days{display:flex;height:120px;border-bottom:1px solid var(--line)}
+.ed-form .ed-days button{flex:1;min-width:0;display:flex;align-items:flex-end;padding:0 1px;border:0;border-radius:0;background:none;box-shadow:none}
+.ed-days i{width:100%;background:var(--coral);border-radius:4px 4px 0 0}
+.ed-form .ed-days button:is(:hover,:focus-visible){background:var(--line)}
+.ed-form table{width:100%;border-collapse:collapse;font-size:.9rem}
+.ed-form caption{text-align:left;font-weight:600;padding-bottom:4px}
+.ed-form td{padding:4px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.ed-form td+td{text-align:right;font-variant-numeric:tabular-nums;padding-left:12px}
 
 /* ===== Readability pass: darker orange for text, minimum sizes, calmer type ===== */
 :root{--coral-ink:#b84300}

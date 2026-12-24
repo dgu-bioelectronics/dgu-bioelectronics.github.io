@@ -48,6 +48,23 @@ Cloudflare의 `lab-login` → **Settings** → **Variables and Secrets** → **A
 auth: "https://lab-login.dgu-bioelectronics.workers.dev",
 ```
 
+## 5. 방문 통계 켜기
+
+숫자는 연구실 Cloudflare에만 있고, 중계 서버가 GitHub에 저장소 쓰기 권한을 확인한 사람에게만 보내요. 코드가 공개돼 있어도 숫자는 볼 수 없어요.
+
+1. Cloudflare → **Web Analytics** → **Add a site** → `dgu-bioelectronics.github.io`를 입력해요. 나오는 코드에서 `"token": "..."` 안의 값을 `app.js`의 `COUNT_TOKEN`에 넣어요. 이 값은 공개돼도 괜찮아요 (방문을 보내기만 하고 읽지는 못해요).
+2. Cloudflare 오른쪽 위 사람 모양 → **My Profile** → **API Tokens** → **Create Token** → **Create Custom Token**. 권한은 **Account · Account Analytics · Read** 하나만 고르고, Account Resources는 연구실 계정만 골라요. 나오는 값은 비밀키라서 **아래 3번 칸에만** 넣고 GitHub나 채팅에는 올리지 않아요.
+3. `lab-login` → **Settings** → **Variables and Secrets**에 두 개를 더 넣어요.
+
+| 이름 | 종류 | 값 |
+|---|---|---|
+| `ACCOUNT_ID` | Text | Cloudflare 계정 ID (**Workers & Pages** 화면의 **Account ID**) |
+| `STATS_TOKEN` | Secret | 2번에서 만든 토큰 |
+
+4. `lab-login` → **Edit code**에 최신 `tools/auth-worker.js`를 다시 붙여넣고 **Deploy**를 눌러요.
+
+이제 편집 모드 막대의 **방문 통계** 버튼으로 볼 수 있어요. 편집 모드로 로그인한 브라우저의 방문은 세지 않아요.
+
 ---
 
 ## 내 컴퓨터에서 시험하기
