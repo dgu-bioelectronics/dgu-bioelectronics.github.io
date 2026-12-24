@@ -1015,10 +1015,12 @@ footer p{margin:0}
 .mini-pubs a:hover{text-decoration:underline}
 .mini-pubs a::after{content:" ↗" / "";color:var(--coral-ink)}
 
-/* Gallery: previous / next photo. Fixed to the window, so they stay put when photo sizes differ */
-.lb-nav{position:fixed;top:50%;left:12px;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:2rem;line-height:1;cursor:pointer}
-.lb-nav[data-step="1"]{left:auto;right:12px}
-@media (hover:hover){.lb-nav:hover{background:var(--coral-ink)}}
+/* Gallery: see-through previous / next arrows at both sides of the photo.
+   The box keeps one width and is centred in the window, so the arrows stay put when photo sizes differ */
+.lightbox{width:min(92vw,1100px)}
+.lb-nav{position:fixed;top:50%;left:calc(50% - min(46vw,550px) + 10px);transform:translateY(-50%);display:grid;place-items:center;width:52px;height:52px;padding:0 0 6px;border:0;border-radius:50%;background:rgba(0,0,0,.28);color:rgba(255,255,255,.85);font-size:2.4rem;line-height:1;cursor:pointer}
+.lb-nav[data-step="1"]{left:auto;right:calc(50% - min(46vw,550px) + 10px)}
+@media (hover:hover){.lb-nav:hover{background:rgba(0,0,0,.55);color:#fff}}
 
 /* Soft cross-fade between pages (browsers without support just switch as before) */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
