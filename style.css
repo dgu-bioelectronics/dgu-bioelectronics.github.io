@@ -922,10 +922,11 @@ footer p{margin:0}
   .snap .reveal{transform:none} /* a shifted section would snap to the wrong place */
   .snap .intro-logo{width:auto;height:clamp(90px,17svh,230px);margin-bottom:max(24px,var(--gap)*1.6)}
   .snap .intro .rule{margin-bottom:max(28px,var(--gap)*2)}
-  /* free height is shared equally above the title, below the title and at the bottom */
-  .snap body>section:has(>.section-head){gap:var(--gap)}
-  .snap .section-head{margin-block:auto}
-  .snap :is(.news>.more,.pubs>.more,.people-grid){margin-bottom:auto}
+  /* free height: one part above the title, two below it, three at the bottom */
+  .snap body>section:has(>.section-head){gap:var(--gap);padding-top:var(--nav);padding-bottom:0}
+  .snap body>section:has(>.section-head)::before{content:"";flex:1 0 0}
+  .snap .section-head{flex:2 0 auto;margin-block:0}
+  .snap body>section:has(>.section-head)::after{content:"";flex:3 0 0}
   .snap .section-head .eyebrow{margin-bottom:6px}
   .snap .more{margin-top:0}
   .snap .vision-panel .more{margin-top:var(--gap)}
@@ -940,7 +941,7 @@ footer p{margin:0}
   .snap .hero + .xmas-garland::before{top:-96px}
 
   /* widths follow the window height, so the figures always fit */
-  .snap .topics{--w:min(88vw,1700px,max(860px,(100svh - 300px)/.435));max-width:var(--w);min-height:calc(var(--w)*.435);padding-right:calc(var(--w)*.62);margin-bottom:auto}
+  .snap .topics{--w:min(88vw,1700px,max(860px,(100svh - 300px)/.435));max-width:var(--w);min-height:calc(var(--w)*.435);padding-right:calc(var(--w)*.62);margin-bottom:0}
   .snap .topic h3 button{font-size:clamp(1.25rem,2.6svh,1.9rem);padding:clamp(12px,2svh,26px) 0}
   .snap .topic-body p{font-size:clamp(1.05rem,2svh,1.4rem)}
   .snap .topic-body img{height:clamp(120px,100svh - 660px,320px);aspect-ratio:auto;object-fit:contain;object-position:left}
@@ -968,8 +969,9 @@ footer p{margin:0}
   .snap .person.pi h3{font-size:clamp(1.25rem,1.5vw,1.6rem)}
   .snap .person.pi .brief{display:block;margin-top:clamp(6px,1.4svh,18px);font-size:clamp(.875rem,1.55svh,1.05rem);line-height:1.45;color:var(--text)}
 
-  .snap .pubs .section-head{margin-bottom:0}
-  .snap .pub-filter{justify-content:flex-end;align-items:flex-end;width:100%;max-width:var(--wide);height:0;margin:calc(var(--gap)*-1) auto auto} /* beside the title */
+  .snap .pubs .section-head{flex-grow:0}
+  .snap .pub-filter{flex:2 0 0;justify-content:flex-end;align-items:flex-start;width:100%;max-width:var(--wide);height:0;margin:calc(var(--gap)*-1) auto 0} /* beside the title */
+  .snap .pub-filter button{margin-top:-42px}
   .snap .pub-list li{padding:clamp(7px,1.05svh,24px) 0}
   .snap .pub-list :is(.pub-journal,.pub-links){display:inline-block;margin:2px 14px 0 0} /* DOI on the journal's line */
 }
