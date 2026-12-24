@@ -68,8 +68,8 @@ view("people-list", async () => {
   const people = await load("Members");
   $("people-list").innerHTML = people.map((p, i) => `<div class="person reveal ${p.group === "PI" ? "pi" : ""}" ${row("Members", people, p)}>
       ${face(p, i)}
-      <div><h3>${pname(p)}</h3><p class="role">${esc(p.role)}</p></div>
-    </div>`).join("");
+      <div><h3>${pname(p)}</h3><p class="role">${esc(p.role).replace(/ (\(.*\))$/, " <span>$1</span>")}</p>${p.group === "PI" ? `<p class="brief">PhD, University of Cambridge<br>Former researcher, SK Hynix</p>` : ""}</div>
+    </div>`).join("") + '<a class="mem-tile" href="people.html">All<br>members →</a>';
 });
 
 const pubLinks = p => p.doi ? `<p class="pub-links"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI: ${esc(p.doi)}</a></p>` : "";

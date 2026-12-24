@@ -909,6 +909,7 @@ footer p{margin:0}
 /* ===== HOME: one section per screen ("snap" on <html> in index.html) =====
  * Computers with a mouse or trackpad only; phones and very low windows scroll freely.
  * A section taller than the window stays fully reachable: it scrolls normally until its end. */
+.mem-tile,.brief{display:none}
 .vision-panel{background:#fff}
 @media (max-width:900px){.research{padding-bottom:0;display:flow-root}.research .topics{margin-bottom:0}}
 @media (min-width:901px) and (min-height:600px) and (any-hover:hover){
@@ -947,10 +948,22 @@ footer p{margin:0}
   .snap .news-list li{padding:clamp(8px,1.6svh,24px) 0}
   .snap .news-video .video-box{max-width:calc((100svh - 330px)*16/9)}
 
-  .snap .people-grid{grid-template-columns:1.5fr repeat(6,1fr);gap:clamp(14px,3.4svh,44px) 20px;max-width:min(88vw,1700px);align-items:start}
-  .snap .person.pi{grid-column:1;grid-row:1/span 2;align-self:center;margin:0}
-  .snap .person .avatar{width:clamp(90px,14.5svh,190px)}
-  .snap .person.pi .avatar{width:clamp(130px,21svh,270px);height:auto;aspect-ratio:1}
+  .snap .people-grid{gap:clamp(14px,3.4svh,44px) 20px;max-width:min(88vw,1700px);align-items:start}
+  .snap .person.pi{grid-column:1;grid-row:1/span 2;margin:0}
+  /* Members: even photos with a thin edge, names on one line, "All members" in the empty place */
+  .snap .people>.more{display:none}
+  .snap .person:not(.pi) .avatar{width:100%;max-width:clamp(104px,18svh,230px);box-shadow:0 0 0 1px var(--line)}
+  .snap .person:not(.pi) h3{white-space:nowrap;font-size:clamp(1rem,1.05vw,1.2rem)}
+  .snap .person .role span{display:block;font-weight:500;font-size:.875rem}
+  .snap .mem-tile{display:grid;place-items:center;align-self:start;justify-self:center;width:100%;max-width:clamp(104px,18svh,230px);aspect-ratio:3/4;border:2px solid var(--line);border-radius:16px;color:var(--coral-ink);font-weight:700;text-align:center;line-height:1.35}
+  .snap .mem-tile:hover{background:var(--paper)}
+  /* The professor's card, as tall as the two rows */
+  .snap .people-grid{grid-template-columns:minmax(0,2.3fr) repeat(6,minmax(0,1fr));column-gap:clamp(18px,1.6vw,30px)}
+  .snap .person.pi{align-self:stretch;display:flex;flex-direction:column;padding:clamp(12px,1.8svh,22px);margin-right:clamp(6px,1vw,20px);border-radius:24px;background:var(--paper);border:1px solid var(--line)}
+  .snap .person.pi .avatar{position:relative;flex:1 1 0;min-height:0;width:100%;height:auto;aspect-ratio:auto;margin:0 0 clamp(10px,1.6svh,20px);transform:none}
+  .snap .person.pi .avatar img{position:absolute;inset:0}
+  .snap .person.pi h3{font-size:clamp(1.25rem,1.5vw,1.6rem)}
+  .snap .person.pi .brief{display:block;margin-top:clamp(4px,.8svh,10px);font-size:clamp(.875rem,1.55svh,1.05rem);line-height:1.45;color:var(--text)}
 
   .snap .pub-filter{justify-content:flex-end;max-width:var(--wide);margin:calc(-44px - var(--gap)) auto var(--gap)} /* beside the title */
   .snap .pub-list li{padding:clamp(7px,1.3svh,24px) 0}
@@ -962,10 +975,7 @@ footer p{margin:0}
   .snap .section-head h2{font-size:2.1rem}
   .snap .news-list p{font-size:.95rem;line-height:1.45}
   .snap .news-list li,.snap .pub-list li{padding:7px 0}
-  .snap .person h3{font-size:1.05rem}
   .snap .person .role{font-size:.875rem}
-  .snap .person .avatar{width:clamp(78px,13svh,110px)}
-  .snap .person.pi .avatar{width:130px}
   .snap .pub-title{font-size:1.05rem}
   .snap .pub-authors{font-size:.9375rem;margin-top:0}
 }
