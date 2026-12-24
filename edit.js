@@ -47,7 +47,7 @@ const SAME = { Members: "group", Publications: "year" };
   }
 
   /* --- GitHub API --- */
-  const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${EDIT.repo}/${path}`,
+  const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${EDIT.repo}${path && "/" + path}`,
     { ...opt, headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", ...opt.headers } });
   const api = async (path, opt) => {
     const res = await gh(path, opt);
@@ -91,7 +91,7 @@ const SAME = { Members: "group", Publications: "year" };
   const bar = document.createElement("div");
   bar.className = "ed-bar";
   bar.innerHTML = `<b>편집 모드</b><span class="ed-count">변경 없음</span>
-    <button class="ed-save" disabled>저장</button><button class="ed-cancel">취소</button><button class="ed-stats">방문 통계</button><button class="ed-logout">로그아웃</button>`;
+    <button class="ed-save" disabled>저장</button><button class="ed-cancel">취소</button><button class="ed-stats" hidden>방문 통계</button><button class="ed-logout">로그아웃</button>`;
   document.body.append(bar);
   const [count, saveBtn] = [bar.querySelector(".ed-count"), bar.querySelector(".ed-save")];
   const status = () => { count.textContent = changes ? `저장 안 된 변경 ${changes}건` : "변경 없음"; saveBtn.disabled = !changes; };
@@ -204,6 +204,8 @@ const SAME = { Members: "group", Publications: "year" };
   const STATS_ERROR = { 401: "로그인이 만료됐어요. 로그아웃한 뒤 다시 로그인해 주세요.", 403: "저장소에 쓰기 권한이 있는 편집자만 볼 수 있어요.",
     503: "Cloudflare 설정이 아직 끝나지 않았어요." };
   const country = c => { try { return new Intl.DisplayNames("ko", { type: "region" }).of(c); } catch { return c; } };
+  // Anyone with a GitHub account can log in, so the button appears only for people who can write here
+  api("").then(r => { bar.querySelector(".ed-stats").hidden = r.permissions?.push !== true; }).catch(() => {});
   bar.querySelector(".ed-stats").onclick = async () => {
     const show = html => { dlg.innerHTML = `<form method="dialog"><h3>방문 통계</h3>${html}<div class="ed-actions"><button>닫기</button></div></form>`; };
     show("<p>불러오는 중…</p>");
