@@ -910,7 +910,7 @@ footer p{margin:0}
  * Computers with a mouse or trackpad only; phones and very low windows scroll freely.
  * A section taller than the window stays fully reachable: it scrolls normally until its end. */
 .vision-panel{background:#fff}
-@media (max-width:900px){.research{padding-bottom:0}.research .topics{margin-bottom:0}}
+@media (max-width:900px){.research{padding-bottom:0;display:flow-root}.research .topics{margin-bottom:0}}
 @media (min-width:901px) and (min-height:600px) and (hover:hover){
   .snap{scroll-snap-type:y mandatory;--nav:76px;--gap:clamp(14px,3svh,44px)}
   .snap body{overflow:visible} /* otherwise the body, not the page, would be the snapping box */
