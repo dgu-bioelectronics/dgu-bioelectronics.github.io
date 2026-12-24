@@ -926,7 +926,10 @@ footer p{margin:0}
   .last{display:flex;flex-direction:column}
   .last .join{flex:1;display:grid;place-content:center;padding-block:calc(var(--nav) + 10px) 60px}
 
-  .snap .home-hero{align-items:center}
+  /* lower than the window, so the next section peeks in. The first photo is wide and zooms out with the height;
+     the tall ones zoom out by getting narrower */
+  .snap body>.home-hero{align-items:center;min-height:84svh}
+  .snap .hero-photos div:not(:first-child){width:calc(min(100% - var(--dark),var(--w,100%))*.84)}
   /* the title stands in the middle of what the menu, and in winter the garland, leave free */
   .snap .home-hero .hero-inner{padding-block:var(--nav) 0}
   .snap .home-hero:has(+ .xmas-garland) .hero-inner{padding-bottom:100px}
