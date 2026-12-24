@@ -911,7 +911,7 @@ footer p{margin:0}
  * A section taller than the window stays fully reachable: it scrolls normally until its end. */
 .vision-panel{background:#fff}
 @media (max-width:900px){.research{padding-bottom:0;display:flow-root}.research .topics{margin-bottom:0}}
-@media (min-width:901px) and (min-height:600px) and (hover:hover){
+@media (min-width:901px) and (min-height:600px) and (any-hover:hover){
   .snap{scroll-snap-type:y mandatory;--nav:76px;--gap:clamp(14px,3svh,44px)}
   .snap body{overflow:visible} /* otherwise the body, not the page, would be the snapping box */
   .snap :is(body>section,.last){scroll-snap-align:start;min-height:100svh}
@@ -951,7 +951,7 @@ footer p{margin:0}
   .snap .pub-list li{padding:clamp(7px,1.3svh,24px) 0}
   .snap .pub-list :is(.pub-journal,.pub-links){display:inline-block;margin:2px 14px 0 0} /* DOI on the journal's line */
 }
-@media (min-width:901px) and (max-height:819px) and (min-height:600px) and (hover:hover){
+@media (min-width:901px) and (max-height:819px) and (min-height:600px) and (any-hover:hover){
   .snap{--nav:70px;--gap:12px}
   .snap .topic-body img{display:none}
   .snap .section-head h2{font-size:2.1rem}
@@ -964,7 +964,7 @@ footer p{margin:0}
   .snap .pub-title{font-size:1.05rem}
   .snap .pub-authors{font-size:.9375rem;margin-top:0}
 }
-@media (min-width:2200px) and (min-height:1150px) and (hover:hover){
+@media (min-width:2200px) and (min-height:1150px) and (any-hover:hover){
   .snap :is(.section-head,.news-wrap,.people-grid,.pub-list,.pub-filter){zoom:1.15}
   .snap .home-hero h1{font-size:6.8rem}
   .snap .home-hero .hero-inner{padding-left:calc((var(--dark) - 730px)/2)}

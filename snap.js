@@ -2,7 +2,7 @@
  * The CSS (end of style.css) does the snapping for the keyboard, scroll bar and touch.
  * Chrome springs back to the same section after a single notch of a mouse wheel, so the wheel is handled here. */
 (() => {
-  const on = matchMedia("(min-width:901px) and (min-height:600px) and (hover:hover)"); // same condition as the CSS
+  const on = matchMedia("(min-width:901px) and (min-height:600px) and (any-hover:hover)"); // same condition as the CSS
   const panels = [...document.querySelectorAll("body>section,.last")];
   let until = 0, last = 0, prev = 0;
   addEventListener("wheel", e => {
