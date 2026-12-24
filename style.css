@@ -1008,3 +1008,17 @@ footer p{margin:0}
   .snap .home-hero h1{font-size:6.8rem}
   .snap .home-hero .hero-inner{padding-left:calc((var(--dark) - 730px)/2)}
 }
+
+/* Research: the whole related-publication card is a link */
+.mini-pubs li{padding:0}
+.mini-pubs a{display:block;height:100%;padding:10px 14px;color:inherit}
+.mini-pubs a:hover{text-decoration:underline}
+.mini-pubs a::after{content:" ↗" / "";color:var(--coral-ink)}
+
+/* Gallery: previous / next photo. Fixed to the window, so they stay put when photo sizes differ */
+.lb-nav{position:fixed;top:50%;left:12px;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:2rem;line-height:1;cursor:pointer}
+.lb-nav[data-step="1"]{left:auto;right:12px}
+@media (hover:hover){.lb-nav:hover{background:var(--coral-ink)}}
+
+/* Soft cross-fade between pages (browsers without support just switch as before) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
