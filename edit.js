@@ -47,7 +47,7 @@ const SAME = { Members: "group", Publications: "year" };
   }
 
   /* --- GitHub API --- */
-  const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${EDIT.repo}/${path}`,
+  const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${EDIT.repo}${path && "/" + path}`,
     { ...opt, headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", ...opt.headers } });
   const api = async (path, opt) => {
     const res = await gh(path, opt);
@@ -91,7 +91,7 @@ const SAME = { Members: "group", Publications: "year" };
   const bar = document.createElement("div");
   bar.className = "ed-bar";
   bar.innerHTML = `<b>편집 모드</b><span class="ed-count">변경 없음</span>
-    <button class="ed-save" disabled>저장</button><button class="ed-cancel">취소</button><button class="ed-logout">로그아웃</button>`;
+    <button class="ed-save" disabled>저장</button><button class="ed-cancel">취소</button><button class="ed-stats" hidden>방문 통계</button><button class="ed-logout">로그아웃</button>`;
   document.body.append(bar);
   const [count, saveBtn] = [bar.querySelector(".ed-count"), bar.querySelector(".ed-save")];
   const status = () => { count.textContent = changes ? `저장 안 된 변경 ${changes}건` : "변경 없음"; saveBtn.disabled = !changes; };
@@ -199,6 +199,39 @@ const SAME = { Members: "group", Publications: "year" };
     };
     dlg.showModal();
   }
+
+  /* --- Visitor numbers: the worker sends them only after checking with GitHub that this login can write here --- */
+  const STATS_ERROR = { 401: "로그인이 만료됐어요. 로그아웃한 뒤 다시 로그인해 주세요.", 403: "저장소에 쓰기 권한이 있는 편집자만 볼 수 있어요.",
+    503: "Cloudflare 설정이 아직 끝나지 않았어요." };
+  const country = c => { try { return new Intl.DisplayNames("ko", { type: "region" }).of(c); } catch { return c; } };
+  // Anyone with a GitHub account can log in, so the button appears only for people who can write here
+  api("").then(r => { bar.querySelector(".ed-stats").hidden = r.permissions?.push !== true; }).catch(() => {});
+  bar.querySelector(".ed-stats").onclick = async () => {
+    const show = html => { dlg.innerHTML = `<form method="dialog"><h3>방문 통계</h3>${html}<div class="ed-actions"><button>닫기</button></div></form>`; };
+    show("<p>불러오는 중…</p>");
+    dlg.showModal();
+    try {
+      const res = await fetch(`${EDIT.auth}/stats`, { headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) return show(`<p>${STATS_ERROR[res.status] || "통계를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."}</p>`);
+      const s = await res.json(), num = n => n.toLocaleString("ko");
+      const days = Array.from({ length: 30 }, (_, i) => {
+        const name = new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10);
+        return s.days.find(d => d.name === name) || { name, visits: 0, views: 0 };
+      });
+      const max = Math.max(1, ...days.map(d => d.visits));
+      const label = d => `${+d.name.slice(5, 7)}월 ${+d.name.slice(8)}일: 방문 ${num(d.visits)}, 본 페이지 ${num(d.views)}`;
+      const tile = (t, n) => `<div><span>${t}</span><b>${num(days.slice(-n).reduce((a, d) => a + d.visits, 0))}</b></div>`;
+      const list = (t, rows, key, name) => `<table><caption>${t}</caption>${rows.map(r => `<tr><td>${esc(name(r.name))}</td><td>${num(r[key])}</td></tr>`).join("") || "<tr><td>아직 없어요</td></tr>"}</table>`;
+      show(`<div class="ed-tiles">${tile("오늘", 1)}${tile("최근 7일", 7)}${tile("최근 30일", 30)}</div>
+        <div class="ed-days">${days.map(d => `<button type="button" aria-label="${label(d)}"><i style="height:${d.visits / max * 100}%"></i></button>`).join("")}</div>
+        <small class="ed-day">${label(days[29])}</small>
+        ${list("많이 본 페이지 (30일)", s.pages, "views", n => n)}
+        ${list("들어온 곳 (30일)", s.referrers, "visits", n => n || "직접 방문 또는 알 수 없음")}
+        ${list("나라 (30일)", s.countries, "visits", country)}
+        <small>날짜는 한국 시간 오전 9시에 바뀌어요. 방문이 많으면 Cloudflare가 일부만 세어 추정한 숫자일 수 있어요. 편집 모드로 로그인한 브라우저는 세지 않아요.</small>`);
+      dlg.querySelectorAll(".ed-days button").forEach((b, i) => b.onpointerenter = b.onfocus = b.onclick = () => { dlg.querySelector(".ed-day").textContent = label(days[i]); });
+    } catch { show("<p>통계를 불러오지 못했어요. 인터넷 연결과 Cloudflare 설정을 확인해 주세요.</p>"); }
+  };
 
   /* --- Photos --- */
   // Shrinks to at most `max` px on the long side and saves as JPEG, so phone photos stay small
