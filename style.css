@@ -914,6 +914,7 @@ footer p{margin:0}
 @media (max-width:900px){.research{padding-bottom:0;display:flow-root}.research .topics{margin-bottom:0}}
 @media (min-width:901px) and (min-height:600px) and (any-hover:hover){
   .snap{scroll-snap-type:y mandatory;--nav:76px;--gap:clamp(14px,3svh,44px)}
+  .snap:has(>.editing){scroll-snap-type:none} /* edit mode scrolls freely */
   .snap body{overflow:visible} /* otherwise the body, not the page, would be the snapping box */
   .snap body>section{scroll-snap-align:start;min-height:100svh}
   .last{scroll-snap-align:end} /* Join us and the footer keep their own height */
