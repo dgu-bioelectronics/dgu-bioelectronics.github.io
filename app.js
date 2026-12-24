@@ -275,7 +275,7 @@ addEventListener("hashchange", () => wantsEdit() && startEdit());
 
 /* ===== Visitor counting (Cloudflare Web Analytics, no cookies) =====
  * This token is public: it can only send page views, not read the numbers. Editors and test copies are not counted. */
-const COUNT_TOKEN = "d5f11abe114e47e7b41caec17230e32d";
+const COUNT_TOKEN = "1b422fc2aad7438bb1d748a98ab4d018";
 if (!wantsEdit() && location.hostname !== "localhost") {
   const s = Object.assign(document.createElement("script"), { type: "module", src: "https://static.cloudflareinsights.com/beacon.min.js" });
   s.dataset.cfBeacon = JSON.stringify({ token: COUNT_TOKEN });
