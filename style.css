@@ -922,14 +922,14 @@ footer p{margin:0}
   .snap .reveal{transform:none} /* a shifted section would snap to the wrong place */
   .snap .intro-logo{width:auto;height:clamp(90px,17svh,230px);margin-bottom:max(24px,var(--gap)*1.6)}
   .snap .intro .rule{margin-bottom:max(28px,var(--gap)*2)}
-  /* free height: one part above the title, two below it, three at the bottom */
-  .snap body>section:has(>.section-head){gap:var(--gap);padding-top:var(--nav);padding-bottom:0}
-  .snap body>section:has(>.section-head)::before{content:"";flex:1 0 0}
-  .snap .section-head{flex:2 0 auto;margin-block:0}
-  .snap body>section:has(>.section-head)::after{content:"";flex:3 0 0}
+  /* space above the title : below it : at the bottom = .6 : 1 : 1.3 on every section and window size
+     (each part starts from that share of --gap and grows by the same share; --z undoes the zoom on big screens) */
+  .snap body>section:has(>.section-head){padding-top:var(--nav);padding-bottom:0}
+  .snap body>section:has(>.section-head)::before{content:"";flex:.6 0 calc(var(--gap)*.6)}
+  .snap .section-head{flex:1 0 auto;margin-block:0;padding-bottom:calc(var(--gap)/var(--z,1))}
+  .snap body>section:has(>.section-head)::after{content:"";flex:1.3 0 calc(var(--gap)*1.3)}
   .snap .section-head .eyebrow{margin-bottom:6px}
-  .snap .more{margin-top:0}
-  .snap .vision-panel .more{margin-top:var(--gap)}
+  .snap .more{margin-top:var(--gap)}
 
   /* lower than the window, so the next section peeks in. The first photo is wide and zooms out with the height;
      the tall ones zoom out by getting narrower */
@@ -969,8 +969,8 @@ footer p{margin:0}
   .snap .person.pi h3{font-size:clamp(1.25rem,1.5vw,1.6rem)}
   .snap .person.pi .brief{display:block;margin-top:clamp(6px,1.4svh,18px);font-size:clamp(.875rem,1.55svh,1.05rem);line-height:1.45;color:var(--text)}
 
-  .snap .pubs .section-head{flex-grow:0}
-  .snap .pub-filter{flex:2 0 0;justify-content:flex-end;align-items:flex-start;width:100%;max-width:var(--wide);height:0;margin:calc(var(--gap)*-1) auto 0} /* beside the title */
+  .snap .pubs .section-head{flex-grow:0;padding-bottom:0}
+  .snap .pub-filter{flex:1 0 calc(var(--gap)/var(--z,1));justify-content:flex-end;align-items:flex-start;width:100%;max-width:var(--wide);height:0;margin:0 auto} /* beside the title */
   .snap .pub-filter button{margin-top:-42px}
   .snap .pub-list li{padding:clamp(7px,1.05svh,24px) 0}
   .snap .pub-list :is(.pub-journal,.pub-links){display:inline-block;margin:2px 14px 0 0} /* DOI on the journal's line */
@@ -986,6 +986,7 @@ footer p{margin:0}
   .snap .pub-authors{font-size:.9375rem;margin-top:0}
 }
 @media (min-width:2200px) and (min-height:1150px) and (any-hover:hover){
+  .snap{--z:1.15}
   .snap :is(.section-head,.news-wrap,.people-grid,.pub-list,.pub-filter){zoom:1.15}
   .snap .home-hero h1{font-size:6.8rem}
   .snap .home-hero .hero-inner{padding-left:calc((var(--dark) - 730px)/2)}
