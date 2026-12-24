@@ -408,7 +408,7 @@ html,body{overflow-x:hidden}
 .hl-plant{color:#23704a;background:#ddf3e4}
 /* intro: cleaner font for the closing line, tighter spacing */
 .intro{padding-top:64px;padding-bottom:64px}
-.intro .question{font:600 1.3rem/1.5 var(--body);letter-spacing:-.01em;margin-top:22px}
+.intro .question{font:600 clamp(1.4rem,1.75vw,2.2rem)/1.4 var(--body);text-wrap:balance;letter-spacing:-.01em;margin-top:22px}
 
 
 .pub-authors b.lab{color:var(--text);font-weight:700;border-bottom:2px solid rgba(240,90,1,.45)}
@@ -501,7 +501,6 @@ section.research,section.news,section.people,section.pubs{padding-top:clamp(40px
   .intro-logo{width:min(480px,85%)}
   .intro h2{font-size:clamp(2.6rem,2.1vw,3.2rem);max-width:none}
   .intro p{max-width:min(1300px,72vw);font-size:clamp(1.25rem,0.95vw,1.45rem)}
-  .intro .question{font-size:clamp(1.3rem,1vw,1.6rem)}
 }
 @media (min-width:1600px){.intro h2{text-wrap:pretty;max-width:min(1500px,78vw);margin:0 auto}}
 @media (min-width:1600px){.intro{max-width:min(1760px,92vw)}}
