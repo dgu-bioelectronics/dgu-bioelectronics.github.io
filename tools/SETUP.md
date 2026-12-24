@@ -103,3 +103,11 @@ auth: "https://lab-login.dgu-bioelectronics.workers.dev",
 ## 사이트 주소를 바꿀 때 (예: 학교 도메인)
 
 Cloudflare `ALLOWED`에 새 주소를 쉼표로 추가해요. 저장소 이름을 바꾸면 `edit.js`의 `repo`도 바꿔요.
+
+## 코드를 고칠 때: 파일 버전 올리기
+
+브라우저는 `style.css`와 `app.js`를 최대 10분 동안 저장해 두고 써요. 새 페이지에 예전 파일이 섞이지 않도록, CSS나 JS를 고치면 모든 HTML의 `?v=` 숫자를 함께 올려요 (예: 24 → 25).
+
+```
+sed -i 's/?v=24"/?v=25"/' *.html
+```
