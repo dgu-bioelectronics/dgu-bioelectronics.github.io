@@ -24,12 +24,20 @@
     <a class="nav-cta" href="join.html">Join us</a>
   </nav>
 </header>
-<section class="hero">
+<section class="hero home-hero">
+  <div class="hero-photos">
+    <div class="on" style="background-image:url(img/hero/implant.webp);--p:100% 50%;--x:100% 50%"></div>
+    <div style="background-image:url(img/hero/stem.webp);--w:1080px;--p:50% 42%;--x:50% 42%"></div>
+    <div style="background-image:url(img/hero/pine.webp);--w:1080px;--p:60% 45%;--x:55% 45%"></div>
+    <div style="background-image:url(img/hero/plant-sensor.webp);--p:50% 40%;--x:50% 35%"></div>
+    <div style="background-image:url(img/hero/sweat.webp);--p:50% 45%;--x:50% 45%"></div>
+  </div>
   <div class="hero-inner">
     <p class="eyebrow">Dongguk University · Electronic &amp; Electrical Engineering</p>
     <h1>Bioelectronic Devices Laboratory</h1>
     <div class="hero-bar"></div>
   </div>
+  <button class="hero-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 </section>
 
 <!-- INTRO (text from the current site) -->
@@ -41,38 +49,61 @@
   <p class="question">Please take a look at what we are working on now.</p>
 </section>
 
-<!-- WHAT WE DO: vision + four research areas (from the current Research page) -->
+<!-- WHAT WE DO: four research areas with animated figures, then the vision -->
 <section class="research" id="research">
   <div class="section-head reveal">
     <p class="eyebrow dark">What we do</p>
     <h2>Research</h2>
   </div>
-  <figure class="vision reveal">
-    <figcaption><span>Vision</span>Personalized, Predictive, Preventive healthcare</figcaption>
-    <img src="img/research/vision.jpg" alt="Vision: human and plant health monitoring with sensors, continuous monitoring and preventive care">
-  </figure>
-  <div class="area-grid">
-      <a class="area-card reveal" href="research.html#biosensors" style="--c1:#f05a01;--c2:#fca601">
-        <h3>Biosensors</h3>
-        <div class="area-img"><img src="img/research/biosensors.jpg" alt="Biosensors" loading="lazy"></div>
+  <!-- animated figures are drawn by scenes.js -->
+  <div class="topics reveal">
+    <article class="topic" style="--c1:#f05a01">
+      <h3><button type="button">Biosensors</button></h3>
+      <div class="topic-body">
         <p><b>OECT-based sensors</b> that amplify ion and glucose signals.</p>
-      </a>
-      <a class="area-card reveal" href="research.html#wearable" style="--c1:#fca601;--c2:#f05a01">
-        <h3>Wearable healthcare devices</h3>
-        <div class="area-img"><img src="img/research/wearable.jpg" alt="Wearable healthcare devices" loading="lazy"></div>
+        <img src="img/research/biosensors.jpg" alt="Biosensors: photos from our research" loading="lazy">
+        <a href="research.html#biosensors">Read more<span class="sr"> about Biosensors</span> →</a>
+      </div>
+      <figure data-figure="biosensors"></figure>
+    </article>
+    <article class="topic" style="--c1:#fca601">
+      <h3><button type="button">Wearable healthcare devices</button></h3>
+      <div class="topic-body">
         <p><b>Flexible sensors</b> for real-time sweat monitoring.</p>
-      </a>
-      <a class="area-card reveal" href="research.html#plantronics" style="--c1:#2f7d4f;--c2:#a6c94a">
-        <h3>Plantronics</h3>
-        <div class="area-img"><img src="img/research/plantronics.jpg" alt="Plantronics" loading="lazy"></div>
+        <img src="img/research/wearable.jpg" alt="Wearable healthcare devices: photos from our research" loading="lazy">
+        <a href="research.html#wearable">Read more<span class="sr"> about Wearable healthcare devices</span> →</a>
+      </div>
+      <figure data-figure="wearable"></figure>
+    </article>
+    <article class="topic" style="--c1:#2f7d4f">
+      <h3><button type="button">Plantronics</button></h3>
+      <div class="topic-body">
         <p><b>Miniaturized sensors</b> that read ion signals in plants.</p>
-      </a>
-      <a class="area-card reveal" href="research.html#treetronics" style="--c1:#5a3d1e;--c2:#2f7d4f">
-        <h3>Treetronics</h3>
-        <div class="area-img"><img src="img/research/treetronics.jpg" alt="Treetronics" loading="lazy"></div>
+        <img src="img/research/plantronics.jpg" alt="Plantronics: photos from our research" loading="lazy">
+        <a href="research.html#plantronics">Read more<span class="sr"> about Plantronics</span> →</a>
+      </div>
+      <figure data-figure="plantronics"></figure>
+    </article>
+    <article class="topic" style="--c1:#5a3d1e">
+      <h3><button type="button">Treetronics</button></h3>
+      <div class="topic-body">
         <p><b>Long-term sensors</b> for an “Internet of Living Things” (IoLT).</p>
-      </a>
+        <img src="img/research/treetronics.jpg" alt="Treetronics: photos from our research" loading="lazy">
+        <a href="research.html#treetronics">Read more<span class="sr"> about Treetronics</span> →</a>
+      </div>
+      <figure data-figure="treetronics"></figure>
+    </article>
   </div>
+  <figure class="vision vision-flow reveal">
+    <figcaption><span>Vision</span>Personalized, Predictive, Preventive healthcare</figcaption>
+    <div class="vision-steps">
+      <div><p>Human and plant health monitoring</p><div data-figure="sense"></div></div>
+      <svg class="go" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 17H29M19 7L29 17L19 27"/></svg>
+      <div><p>Continuous monitoring</p><div data-figure="monitor"></div></div>
+      <svg class="go" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 17H29M19 7L29 17L19 27"/></svg>
+      <div><p>Preventive care</p><div data-figure="care"></div></div>
+    </div>
+  </figure>
   <p class="more"><a href="research.html">More on our research →</a></p>
 </section>
 
@@ -145,5 +176,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="scenes.js"></script>
 </body>
 </html>
