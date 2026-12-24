@@ -161,9 +161,19 @@ view("gallery-grid", async () => {
 });
 if ($("gallery-grid")) {
   const lb = $("lightbox");
+  let at = 0;
+  const show = i => {
+    const all = $("gallery-grid").children;
+    at = (i + all.length) % all.length; // after the last photo comes the first
+    const img = all[at].querySelector("img");
+    lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt;
+    lb.querySelector("p").textContent = img.alt + "  ·  " + all[at].querySelector(".news-date").textContent;
+  };
   $("gallery-grid").onclick = e => { const f = e.target.closest(".gal-item"); if (!f || document.body.classList.contains("editing")) return;
-    lb.querySelector("img").src = f.querySelector("img").src; lb.querySelector("p").textContent = f.querySelector("img").alt + "  ·  " + f.querySelector(".news-date").textContent; lb.showModal(); };
-  lb.onclick = e => { if (e.target === lb || e.target.closest(".lb-close")) lb.close(); };
+    show([...f.parentNode.children].indexOf(f)); lb.showModal(); };
+  lb.onclick = e => { const nav = e.target.closest(".lb-nav");
+    if (nav) show(at + +nav.dataset.step); else if (e.target === lb || e.target.closest(".lb-close")) lb.close(); };
+  lb.onkeydown = e => { const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (step) { e.preventDefault(); show(at + step); } };
 }
 
 /* ===== Hero: flowing biosignal waves ===== */
