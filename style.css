@@ -918,8 +918,8 @@ footer p{margin:0}
   .snap body>section:not(.hero){display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--nav) + var(--gap));padding-bottom:var(--gap)}
   .snap body>section:not(.intro)>*{width:100%}
   .snap .reveal{transform:none} /* a shifted section would snap to the wrong place */
-  .snap .intro-logo{width:auto;height:clamp(90px,17svh,230px);margin-bottom:var(--gap)}
-  .snap .intro .rule{margin-bottom:var(--gap)}
+  .snap .intro-logo{width:auto;height:clamp(90px,17svh,230px);margin-bottom:max(24px,var(--gap)*1.6)}
+  .snap .intro .rule{margin-bottom:max(28px,var(--gap)*2)}
   .snap .section-head{margin-bottom:var(--gap)}
   .snap .section-head .eyebrow{margin-bottom:6px}
   .snap .more{margin-top:var(--gap)}
@@ -927,7 +927,9 @@ footer p{margin:0}
   .last .join{flex:1;display:grid;place-content:center;padding-block:calc(var(--nav) + 10px) 60px}
 
   .snap .home-hero{align-items:center}
-  .snap .home-hero .hero-inner{padding-block:var(--nav) 40px}
+  /* the title stands in the middle of what the menu, and in winter the garland, leave free */
+  .snap .home-hero .hero-inner{padding-block:var(--nav) 0}
+  .snap .home-hero:has(+ .xmas-garland) .hero-inner{padding-bottom:100px}
   .snap .hero + .xmas-garland::before{top:-96px}
 
   /* widths follow the window height, so the figures always fit */
@@ -935,9 +937,9 @@ footer p{margin:0}
   .snap .topic h3 button{font-size:clamp(1.25rem,2.6svh,1.9rem);padding:clamp(12px,2svh,26px) 0}
   .snap .topic-body p{font-size:clamp(1.05rem,2svh,1.4rem)}
   .snap .topic-body img{height:clamp(120px,100svh - 660px,320px);aspect-ratio:auto;object-fit:contain;object-position:left}
-  .snap .vision{max-width:min(88vw,1700px,max(820px,(100svh - 330px)*2.2));margin-bottom:0}
-  .snap .vision figcaption{font-size:clamp(1.4rem,2.9svh,2.3rem)}
-  .snap .vision-steps p{font-size:clamp(1.1rem,2.1svh,1.7rem)}
+  .snap .vision{max-width:min(88vw,2100px,max(820px,(100svh - 290px)*2.4));margin-bottom:0}
+  .snap .vision figcaption{font-size:clamp(1.4rem,3.2svh,2.7rem)}
+  .snap .vision-steps p{font-size:clamp(1.1rem,2.5svh,2.1rem)}
 
   .snap .news-list li{padding:clamp(8px,1.6svh,24px) 0}
   .snap .news-video .video-box{max-width:calc((100svh - 330px)*16/9)}
