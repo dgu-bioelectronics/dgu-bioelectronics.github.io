@@ -212,7 +212,10 @@ const SAME = { Members: "group", Publications: "year" };
     dlg.showModal();
     try {
       const res = await fetch(`${EDIT.auth}/stats`, { headers: { Authorization: `Bearer ${token}` } });
-      if (!res.ok) return show(`<p>${STATS_ERROR[res.status] || "통계를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."}</p>`);
+      if (!res.ok) {
+        const { detail } = await res.json().catch(() => ({}));
+        return show(`<p>${STATS_ERROR[res.status] || "통계를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."}</p><small>이유: ${esc(detail || `${res.status}, 중계 서버(lab-login)에 최신 auth-worker.js를 붙여넣었는지 확인해 주세요.`)}</small>`);
+      }
       const s = await res.json(), num = n => n.toLocaleString("ko");
       const days = Array.from({ length: 30 }, (_, i) => {
         const name = new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10);
@@ -230,7 +233,7 @@ const SAME = { Members: "group", Publications: "year" };
         ${list("나라 (30일)", s.countries, "visits", country)}
         <small>날짜는 한국 시간 오전 9시에 바뀌어요. 방문이 많으면 Cloudflare가 일부만 세어 추정한 숫자일 수 있어요. 편집 모드로 로그인한 브라우저는 세지 않아요.</small>`);
       dlg.querySelectorAll(".ed-days button").forEach((b, i) => b.onpointerenter = b.onfocus = b.onclick = () => { dlg.querySelector(".ed-day").textContent = label(days[i]); });
-    } catch { show("<p>통계를 불러오지 못했어요. 인터넷 연결과 Cloudflare 설정을 확인해 주세요.</p>"); }
+    } catch (e) { show(`<p>통계를 불러오지 못했어요. 인터넷 연결과 Cloudflare 설정을 확인해 주세요.</p><small>이유: ${esc(e.message)}</small>`); }
   };
 
   /* --- Photos --- */
