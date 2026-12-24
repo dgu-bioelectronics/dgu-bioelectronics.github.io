@@ -7,12 +7,13 @@
     .xmas-snow{position:absolute;inset:0;width:100%;height:100%}
     .hero-inner,.page-hero-inner,.join,footer,footer>div{position:relative}
     .join>*{position:relative;z-index:1}
-    .xmas-trees{position:absolute!important;right:3vw;bottom:0;z-index:0!important;width:300px;aspect-ratio:24/17;background:url(img/xmas-trees.webp) center/contain no-repeat}
+    .xmas-trees{position:absolute;right:0;bottom:100%;width:clamp(120px,12vw,168px);aspect-ratio:24/17;background:url(img/xmas-trees.webp) center/contain no-repeat}
     .xmas-garland{position:relative;z-index:2;height:0}
     .xmas-garland::before{content:"";position:absolute;left:0;right:0;top:-60px;height:110px;background:url(img/xmas-garland.svg) center top/auto 100% repeat-x}
     .xmas-foot::before{top:8px}
     .xmas-foot + footer{padding-top:104px}
-    @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-foot::before{top:6px}.xmas-foot + footer{padding-top:80px}.xmas-trees{right:4px;width:84px}}
+    @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-foot::before{top:6px}.xmas-foot + footer{padding-top:80px}.xmas-trees{width:120px}}
+    @media (max-width:900px){.foot-main + .foot-bottom{margin-top:100px}}
     .editing .xmas{display:none}` }));
   const deco = (tag, name) => Object.assign(document.createElement(tag), { className: "xmas xmas-" + name, ariaHidden: "true" });
   hero.after(deco("div", "garland"));
@@ -22,10 +23,11 @@
   // Snow behind the text of the banner and the footer; where a Join us section
   // sits right above the footer, the footer's snow starts at its top
   const join = document.querySelector(".join");
-  if (join) join.append(deco("div", "trees"));
+  if (join) document.querySelector(".foot-bottom").append(deco("div", "trees")); // standing on the footer's line
   for (const area of [hero, footer]) {
     const cv = deco("canvas", "snow"), ctx = cv.getContext("2d");
-    area.prepend(cv);
+    const photos = area.querySelector(".hero-photos");
+    photos ? photos.after(cv) : area.prepend(cv); // over the home banner's photos, under its text
     let w, h, up = 0, last = 0, visible = false;
     const size = () => {
       if (join && area === footer) { up = join.offsetHeight; cv.style.cssText = `top:${-up}px;height:calc(100% + ${up}px)`; }
