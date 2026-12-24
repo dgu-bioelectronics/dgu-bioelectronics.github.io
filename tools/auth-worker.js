@@ -9,7 +9,7 @@ const GROUP = "rumPageloadEventsAdaptiveGroups";  // Cloudflare Web Analytics pa
 const STATS = `query ($account: string!, $since: Date!, $hosts: [string!]) { viewer { accounts(filter: { accountTag: $account }) {
   days: ${GROUP}(limit: 31, filter: { date_geq: $since, requestHost_in: $hosts }, orderBy: [date_ASC]) { count sum { visits } dimensions { name: date } }
   pages: ${GROUP}(limit: 8, filter: { date_geq: $since, requestHost_in: $hosts }, orderBy: [count_DESC]) { count sum { visits } dimensions { name: requestPath } }
-  referrers: ${GROUP}(limit: 8, filter: { date_geq: $since, requestHost_in: $hosts, refererHost_notin: $hosts }, orderBy: [sum_visits_DESC]) { count sum { visits } dimensions { name: refererHost } }
+  referrers: ${GROUP}(limit: 10, filter: { date_geq: $since, requestHost_in: $hosts }, orderBy: [sum_visits_DESC]) { count sum { visits } dimensions { name: refererHost } }
   countries: ${GROUP}(limit: 8, filter: { date_geq: $since, requestHost_in: $hosts }, orderBy: [sum_visits_DESC]) { count sum { visits } dimensions { name: countryName } }
 } } }`;
 
@@ -27,18 +27,21 @@ async function stats(req, env, origin) {
   if (!repo.ok || (await repo.json()).permissions?.push !== true) return reply({ error: "not an editor" }, 403);
 
   if (!env.ACCOUNT_ID || !env.STATS_TOKEN) return reply({ error: "setup" }, 503);
+  const hosts = env.ALLOWED.split(",").flatMap(s => { try { return new URL(s.trim()).hostname; } catch { return []; } });
   const res = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST",
-    headers: { Authorization: `Bearer ${env.STATS_TOKEN}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${env.STATS_TOKEN.trim()}`, "Content-Type": "application/json" },
     body: JSON.stringify({ query: STATS, variables: {
-      account: env.ACCOUNT_ID,
+      account: env.ACCOUNT_ID.trim(),
       since: new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10),
-      hosts: env.ALLOWED.split(",").map(s => new URL(s.trim()).hostname),
+      hosts,
     } }),
   });
   const { data, errors } = await res.json().catch(() => ({}));
   const found = data?.viewer?.accounts?.[0];
-  if (errors?.length || !found) { console.error("stats", res.status, JSON.stringify(errors)); return reply({ error: "cloudflare" }, 502); }
+  // Only editors get this far, so they may see Cloudflare's own reason
+  if (errors?.length || !found) return reply({ error: "cloudflare", detail: `${res.status} ${errors?.map(e => e.message).join(" / ") || "no account"}` }, 502);
+  found.referrers = found.referrers.filter(r => !hosts.includes(r.dimensions.name));  // clicks inside the site
   return reply(Object.fromEntries(Object.entries(found).map(([k, rows]) =>
     [k, rows.map(r => ({ name: r.dimensions.name, visits: r.sum.visits, views: r.count }))])));
 }

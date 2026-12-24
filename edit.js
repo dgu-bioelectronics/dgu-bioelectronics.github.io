@@ -212,7 +212,10 @@ const SAME = { Members: "group", Publications: "year" };
     dlg.showModal();
     try {
       const res = await fetch(`${EDIT.auth}/stats`, { headers: { Authorization: `Bearer ${token}` } });
-      if (!res.ok) return show(`<p>${STATS_ERROR[res.status] || "통계를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."}</p>`);
+      if (!res.ok) {
+        const { detail } = await res.json().catch(() => ({}));
+        return show(`<p>${STATS_ERROR[res.status] || "통계를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요."}</p>${detail ? `<small>Cloudflare: ${esc(detail)}</small>` : ""}`);
+      }
       const s = await res.json(), num = n => n.toLocaleString("ko");
       const days = Array.from({ length: 30 }, (_, i) => {
         const name = new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10);
