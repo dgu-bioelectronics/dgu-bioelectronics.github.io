@@ -78,16 +78,16 @@
     size();
     const flakes = Array.from({ length: Math.round((innerWidth > 820 ? 40 : 20) * h / (h - up)) }, () => (
       { x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2, p: Math.random() * 7 }));
-    // Fireworks over the home banner and over Join us
+    // Fireworks over the home banner and over Join us: one every 3-4 seconds, six in each place per page view
     const home = area === hero && !!title;
-    const bursts = newYear && !still && (home || up) ? [newBurst(0.3, home), newBurst(1.8, home)] : [];
+    let shots = newYear && !still && (home || up) ? 6 : 0, burst = newBurst(0.3, home);
     const draw = (now, dt) => {
       ctx.clearRect(0, 0, w, h);
-      bursts.forEach((b, i) => {
-        b.age += dt;
-        if (b.age > 2.8) bursts[i] = newBurst(Math.random() * 1.2, home);
-        else drawBurst(ctx, b, w, up || h);
-      });
+      if (shots) {
+        burst.age += dt;
+        if (burst.age > 2.8) { shots--; burst = newBurst(0.2 + Math.random(), home); }
+        else drawBurst(ctx, burst, w, up || h);
+      }
       ctx.fillStyle = "#fff";
       for (const f of flakes) {
         f.y += (12 + f.r * 9) * dt / h;
