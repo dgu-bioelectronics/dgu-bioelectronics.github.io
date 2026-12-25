@@ -34,8 +34,8 @@
     title.after(Object.assign(document.createElement("p"), { className: "xmas new-year", textContent: `Happy New Year ${month === 1 ? year : year + 1}` }));
   }
 
-  // Fireworks: a 15-second show. Every spark is thrown out on a sphere, slowed by the air and pulled down,
-  // and drawn with the streak it leaves behind.
+  // Fireworks: a 15-second show. Every spark is thrown out on a sphere, slowed by the air, pulled down and
+  // carried by the wind, and drawn with the streak it leaves behind. Times, places, sizes and shapes differ on every visit.
   const SHOW = 15, RISE = 0.9;
   const any = list => list[Math.floor(Math.random() * list.length)];
   const ray = (angle, speed) => ({ x: Math.cos(angle) * speed, y: Math.sin(angle) * speed, seed: Math.random() });
@@ -55,28 +55,36 @@
   };
   function makeShow(home) {
     const wide = innerWidth > 900, shells = [];
-    let place = Math.random(), bag = [];
-    const add = (at, name, x) => {
-      const kind = KINDS[name];
-      place = (place + 0.618) % 1; // golden ratio steps: each one far from the last, and all of the width gets its share
-      x ??= home ? 0.07 + place * 0.86 : place < 0.5 ? 0.05 + place * 0.56 : 0.39 + place * 0.56; // in Join us: left and right of its text
-      const y = !home ? 0.28 + Math.random() * 0.24 : wide ? 0.23 + Math.random() * 0.33 : 0.14 + Math.random() * 0.5;
-      const shell = { at: Math.min(at, SHOW - RISE - (name === "split" ? 2.3 : kind.life)), rise: RISE, kind, x, y, dx: 0, dy: 0, size: 0.65 + Math.random() * 0.6, lean: tilt(0.5) };
+    const spots = [], wind = tilt(0.12);
+    const spot = () => { // anywhere, but of a few tries take the one farthest from the last bursts
+      const tries = Array.from({ length: 4 }, () => {
+        const f = Math.random();
+        return { x: home ? 0.05 + f * 0.9 : f < 0.5 ? 0.04 + f * 0.58 : 0.38 + f * 0.58, // in Join us: left and right of its text
+          y: !home ? 0.24 + Math.random() * 0.32 : wide ? 0.2 + Math.random() * 0.4 : 0.13 + Math.random() * 0.53 };
+      });
+      const gap = p => Math.min(...spots.slice(-3).map(q => Math.hypot(p.x - q.x, (p.y - q.y) * 0.6)));
+      const best = tries.reduce((a, b) => gap(b) > gap(a) ? b : a);
+      spots.push(best);
+      return best;
+    };
+    const add = at => {
+      const name = any(["ball", "ball", "ball", "willow", "willow", "palm", "palm", "split"]), vary = 0.88 + Math.random() * 0.24;
+      const kind = { ...KINDS[name], drag: KINDS[name].drag * vary, fall: KINDS[name].fall * (0.8 + Math.random() * 0.4) };
+      const end = SHOW - RISE - (name === "split" ? 2.3 : kind.life), rise = RISE * (0.75 + Math.random() * 0.25);
+      const shell = { at: at < end ? at : end - Math.random() * 0.5, rise, kind, ...spot(), dx: 0, dy: 0, size: 0.5 + Math.random() * 0.85, lean: tilt(1.6), wind };
       const [color, second] = any(kind.colors), n = wide ? 1 : 0.7;
       shell.stars = [{ color, sparks: kind.outer(n) }, ...(kind.inner ? [{ color: second, sparks: kind.inner(n) }] : [])];
       shells.push(shell);
       if (name === "split") for (const s of shell.stars[0].sparks) {
         const reach = 1 - Math.exp(-kind.drag * kind.life);
-        shells.push({ ...shell, at: shell.at + RISE + kind.life, rise: 0, kind: KINDS.small, dx: s.x * reach * shell.size, dy: s.y * reach * shell.size, size: shell.size * 0.42,
+        shells.push({ ...shell, at: shell.at + rise + kind.life, rise: 0, kind: KINDS.small, dx: s.x * reach * shell.size, dy: s.y * reach * shell.size, size: shell.size * 0.42,
           stars: [{ color: any([color, second]), sparks: KINDS.small.outer(n) }] });
       }
     };
-    for (let at = 0.1; at < 10; at += 0.4 + Math.random() * 0.25) {
-      if (!bag.length) bag = ["ball", "willow", "palm", "split"].sort(() => Math.random() - 0.5); // every kind once, then again
-      add(at, bag.pop());
-    }
-    // the finale, across the whole width
-    ["palm", "willow", "ball", "split", "palm", "ball", "willow", "ball"].forEach((name, i) => add(10.6 + i * 0.13, name, home ? 0.08 + i * 0.12 : undefined));
+    // now one, now a few together, now a short pause; then a finale
+    for (let at = 0.1; at < 10; at += 0.25 + Math.random() ** 2 * 1.6)
+      for (let n = any([1, 1, 1, 2, 2, 3]); n--;) add(at + Math.random() * 0.35);
+    for (let n = 7 + Math.random() * 4; n > 0; n--) add(10.2 + Math.random() * 1.6);
     return shells;
   }
   function drawShell(ctx, shell, time, w, floor) {
@@ -108,8 +116,9 @@
         if (t1 <= 0) continue;
         const e0 = 1 - Math.exp(-kind.drag * t0), e1 = 1 - Math.exp(-kind.drag * t1);
         const f0 = Y + kind.fall * R * (t0 - e0 / kind.drag), f1 = Y + kind.fall * R * (t1 - e1 / kind.drag);
+        const x0 = X + shell.wind * unit * t0 * t0, x1 = X + shell.wind * unit * t1 * t1;
         ctx.beginPath();
-        for (const s of lit) { ctx.moveTo(X + s.x * R * e0, f0 + s.y * R * e0); ctx.lineTo(X + s.x * R * e1, f1 + s.y * R * e1); }
+        for (const s of lit) { ctx.moveTo(x0 + s.x * R * e0, f0 + s.y * R * e0); ctx.lineTo(x1 + s.x * R * e1, f1 + s.y * R * e1); }
         const alpha = fade * (1 - i / kind.steps) ** 1.5;
         if (i < 2) line(color, alpha * 0.16, thick * 4);
         line(color, alpha * 0.85, thick * (1 - i / kind.steps * 0.55));
