@@ -1,4 +1,5 @@
-/* ===== Christmas decorations: app.js loads this file only in December and January (Korean time) ===== */
+/* ===== Winter decorations: app.js loads this file only in December and January (Korean time) =====
+ * December 1-25: snow, garland and trees. From December 26 to the end of January, also a new year greeting and fireworks. */
 (() => {
   const hero = document.querySelector(".hero,.page-hero");
   if (!hero) return;
@@ -14,11 +15,50 @@
     .xmas-foot + footer{padding-top:104px}
     @media (max-width:820px){.xmas-garland::before{top:-42px;height:80px}.xmas-foot::before{top:6px}.xmas-foot + footer{padding-top:80px}.xmas-trees{width:120px}}
     @media (max-width:900px){.foot-main + .foot-bottom{margin-top:100px}}
+    .new-year{width:fit-content;margin:14px 0 0;font:600 clamp(2rem,3.1vw,3.3rem)/1.2 "Dancing Script",cursive;color:#ffd27a;text-shadow:0 0 22px rgba(252,166,1,.55)}
+    @media (max-width:820px){.new-year{margin-top:10px}}
+    @media (min-width:901px) and (max-height:720px){.new-year{margin-top:4px;font-size:1.7rem}.home-hero .hero-bar{margin-top:12px;height:5px}}
     .editing .xmas{display:none}` }));
   const deco = (tag, name) => Object.assign(document.createElement(tag), { className: "xmas xmas-" + name, ariaHidden: "true" });
   hero.after(deco("div", "garland"));
   const footer = document.querySelector("footer");
   footer.before(deco("div", "garland xmas-foot"));
+
+  // New year: the greeting goes under the home banner's title; the year changes by itself
+  const [month, day, year] = new Date().toLocaleDateString("en-US", { timeZone: "Asia/Seoul" }).split("/").map(Number);
+  const newYear = month === 1 || day > 25;
+  const title = document.querySelector(".home-hero .hero-bar");
+  if (newYear && title) {
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet",
+      href: "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&text=HapyNewYr0123456789%20&display=swap" }));
+    title.after(Object.assign(document.createElement("p"), { className: "xmas new-year", textContent: `Happy New Year ${month === 1 ? year : year + 1}` }));
+  }
+
+  // One firework: a spark climbs for .8 s, then opens and falls for 2 s
+  const COLORS = ["#ffd27a", "#fca601", "#ff7a2b", "#fff1d0", "#8fd3a5"];
+  // on the home banner they open beside the title, in the dark part next to (on phones, above) the photo;
+  // in Join us, left and right of its text
+  const newBurst = (wait, home) => ({ age: -wait,
+    x: !home ? (0.7 + Math.random() * 0.56) % 1 : innerWidth > 900 ? 0.3 + Math.random() * 0.19 : 0.6 + Math.random() * 0.34,
+    y: 0.16 + Math.random() * (home && innerWidth > 900 ? 0.5 : 0.28), size: 0.7 + Math.random() * 0.5, turn: Math.random(), color: COLORS[Math.floor(Math.random() * COLORS.length)] });
+  function drawBurst(ctx, b, w, floor) {
+    const x = b.x * w, y = b.y * floor, dot = (px, py, r, a) => { ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill(); };
+    ctx.fillStyle = b.color;
+    if (b.age < 0) return;
+    if (b.age < 0.8) {
+      const left = (1 - b.age / 0.8) ** 2;
+      for (let i = 0; i < 8; i++) dot(x, y + left * floor * 0.5 + i * 5 * left, 1.6 - i * 0.15, 0.7 - i * 0.08);
+      return;
+    }
+    const t = (b.age - 0.8) / 2, reach = Math.min(150, w * 0.24) * b.size;
+    for (let ring = 1; ring <= 3; ring++) for (let i = 0; i < 10 + ring * 6; i++) {
+      const a = (i / (10 + ring * 6) + b.turn + ring * 0.03) * Math.PI * 2;
+      for (let tail = 0; tail < 4; tail++) { // each spark drags a short fading tail
+        const s = Math.max(0, t - tail * 0.025), d = reach * ring / 3 * (1 - (1 - s) ** 3);
+        dot(x + Math.cos(a) * d, y + Math.sin(a) * d + s * s * 50, 2.1 - tail * 0.4, (1 - t) * (0.9 - tail * 0.2));
+      }
+    }
+  }
 
   // Snow behind the text of the banner and the footer; where a Join us section
   // sits right above the footer, the footer's snow starts at its top
@@ -33,13 +73,22 @@
       if (join && area === footer) { up = join.offsetHeight; cv.style.cssText = `top:${-up}px;height:calc(100% + ${up}px)`; }
       w = cv.offsetWidth; h = cv.offsetHeight;
       cv.width = w * devicePixelRatio; cv.height = h * devicePixelRatio;
-      ctx.scale(devicePixelRatio, devicePixelRatio); ctx.fillStyle = "#fff";
+      ctx.scale(devicePixelRatio, devicePixelRatio);
     };
     size();
     const flakes = Array.from({ length: Math.round((innerWidth > 820 ? 40 : 20) * h / (h - up)) }, () => (
       { x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2, p: Math.random() * 7 }));
+    // Fireworks over the home banner and over Join us
+    const home = area === hero && !!title;
+    const bursts = newYear && !still && (home || up) ? [newBurst(0.3, home), newBurst(1.8, home)] : [];
     const draw = (now, dt) => {
       ctx.clearRect(0, 0, w, h);
+      bursts.forEach((b, i) => {
+        b.age += dt;
+        if (b.age > 2.8) bursts[i] = newBurst(Math.random() * 1.2, home);
+        else drawBurst(ctx, b, w, up || h);
+      });
+      ctx.fillStyle = "#fff";
       for (const f of flakes) {
         f.y += (12 + f.r * 9) * dt / h;
         if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
