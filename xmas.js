@@ -41,7 +41,6 @@
   const ray = (angle, speed) => ({ x: Math.cos(angle) * speed, y: Math.sin(angle) * speed, seed: Math.random() });
   const rays = (n, f) => Array.from({ length: Math.round(n) }, (_, i) => f(i / n * Math.PI * 2, i));
   const ball = (n, speed = 1) => rays(n, () => ray(Math.random() * 7, Math.sqrt(1 - (Math.random() * 2 - 1) ** 2) * speed * (0.92 + Math.random() * 0.13)));
-  const turned = (sparks, a) => sparks.map(s => ({ ...s, x: s.x * Math.cos(a) - s.y * Math.sin(a), y: s.x * Math.sin(a) + s.y * Math.cos(a) }));
   const tilt = max => (Math.random() * 2 - 1) * max;
   const BRIGHT = [["#ff4d3d", "#ffd27a"], ["#4fa3ff", "#ffffff"], ["#56e08a", "#ffd27a"], ["#c07bff", "#7fd4ff"], ["#ff6fae", "#fff1d0"]];
   const GOLD = [["#ffbe55"]];
@@ -51,29 +50,18 @@
     willow: { drag: 1.9, fall: 0.5, life: 3.3, streak: 1.3, steps: 11, colors: GOLD, outer: n => ball(90 * n) },
     palm: { drag: 2, fall: 0.5, life: 2.8, streak: 0.9, steps: 9, width: 2.2, colors: [["#ffb03a"], ["#ff6a3d"], ["#8be0a0"]],
       outer: () => rays(13, a => ray(a + tilt(0.12), 1 + tilt(0.1))) },
-    saturn: { drag: 2.8, fall: 0.16, life: 2.3, streak: 0.16, steps: 3, width: 2.3, colors: BRIGHT, inner: n => ball(70 * n, 0.5),
-      outer: () => turned(rays(64, a => ({ ...ray(a, 1.15), y: Math.sin(a) * 0.36 })), tilt(0.5)) },
-    heart: { drag: 2.8, fall: 0.14, life: 2.4, streak: 0.14, steps: 3, width: 2.5, colors: [["#ff4d6d"], ["#ff6fae"]],
-      outer: () => turned(rays(64, a => ({ seed: Math.random(), x: Math.sin(a) ** 3, y: -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16 })), tilt(0.2)) },
-    star: { drag: 2.8, fall: 0.14, life: 2.4, streak: 0.14, steps: 3, width: 2.5, colors: [["#ffd23f"], ["#6fc3ff"]],
-      outer: () => turned(rays(70, (a, i) => { // along the straight edges between 10 corners
-        const corner = k => ray(k * Math.PI / 5 - Math.PI / 2, k % 2 ? 0.45 : 1.1), k = Math.floor(i / 7), p = corner(k), q = corner(k + 1), f = i % 7 / 7;
-        return { x: p.x + (q.x - p.x) * f, y: p.y + (q.y - p.y) * f, seed: Math.random() }; }), tilt(0.3)) },
     split: { drag: 2.4, fall: 0.1, life: 0.75, streak: 0.4, steps: 5, width: 2, colors: BRIGHT, outer: () => rays(7, a => ray(a + 0.3, 1.05)) }, // each spark opens again
     small: { drag: 3.2, fall: 0.2, life: 1.5, streak: 0.25, steps: 3, colors: BRIGHT, outer: n => ball(34 * n) },
-    fan: { drag: 1.5, fall: 0.75, life: 2.4, streak: 0.5, steps: 6, width: 1.8, colors: [["#ffd27a"], ["#8fd8ff"], ["#ff8a5a"]], // shot up from the ground
-      outer: () => rays(17, (a, i) => ray(-Math.PI / 2 + (i / 16 - 0.5) * 1.5, 3 + tilt(0.2))) },
   };
   function makeShow(home) {
     const wide = innerWidth > 900, shells = [];
     let place = Math.random(), bag = [];
     const add = (at, name, x) => {
-      const kind = KINDS[name], figure = ["heart", "star", "saturn"].includes(name), rise = name === "fan" ? 0 : RISE;
+      const kind = KINDS[name];
       place = (place + 0.618) % 1; // golden ratio steps: each one far from the last, and all of the width gets its share
       x ??= home ? 0.07 + place * 0.86 : place < 0.5 ? 0.05 + place * 0.56 : 0.39 + place * 0.56; // in Join us: left and right of its text
-      if (home && wide && figure && x < 0.45) x += 0.42; // figures beside the title, not behind it
-      const y = name === "fan" ? 1 : !home ? 0.28 + Math.random() * 0.24 : wide ? 0.23 + Math.random() * 0.33 : figure ? 0.55 + Math.random() * 0.15 : 0.14 + Math.random() * 0.5;
-      const shell = { at: Math.min(at, SHOW - rise - (name === "split" ? 2.3 : kind.life)), rise, kind, x, y, dx: 0, dy: 0, size: figure ? 0.85 + Math.random() * 0.3 : 0.65 + Math.random() * 0.6, lean: tilt(0.5) };
+      const y = !home ? 0.28 + Math.random() * 0.24 : wide ? 0.23 + Math.random() * 0.33 : 0.14 + Math.random() * 0.5;
+      const shell = { at: Math.min(at, SHOW - RISE - (name === "split" ? 2.3 : kind.life)), rise: RISE, kind, x, y, dx: 0, dy: 0, size: 0.65 + Math.random() * 0.6, lean: tilt(0.5) };
       const [color, second] = any(kind.colors), n = wide ? 1 : 0.7;
       shell.stars = [{ color, sparks: kind.outer(n) }, ...(kind.inner ? [{ color: second, sparks: kind.inner(n) }] : [])];
       shells.push(shell);
@@ -84,11 +72,11 @@
       }
     };
     for (let at = 0.1; at < 10; at += 0.4 + Math.random() * 0.25) {
-      if (!bag.length) bag = ["ball", "willow", "palm", "saturn", "heart", "star", "split", "fan"].sort(() => Math.random() - 0.5); // every kind once, then again
+      if (!bag.length) bag = ["ball", "willow", "palm", "split"].sort(() => Math.random() - 0.5); // every kind once, then again
       add(at, bag.pop());
     }
     // the finale, across the whole width
-    ["fan", "willow", "ball", "split", "palm", "ball", "willow", "fan"].forEach((name, i) => add(10.6 + i * 0.13, name, home ? 0.08 + i * 0.12 : undefined));
+    ["palm", "willow", "ball", "split", "palm", "ball", "willow", "ball"].forEach((name, i) => add(10.6 + i * 0.13, name, home ? 0.08 + i * 0.12 : undefined));
     return shells;
   }
   function drawShell(ctx, shell, time, w, floor) {
@@ -105,7 +93,7 @@
       }
       return;
     }
-    const flash = shell.y < 1 ? Math.max(0, 1 - t / 0.7) : 0;
+    const flash = Math.max(0, 1 - t / 0.7);
     if (flash) { // the light of the burst
       const glow = ctx.createRadialGradient(X, Y, 0, X, Y, R * 1.3);
       glow.addColorStop(0, shell.stars[0].color); glow.addColorStop(1, "transparent");
