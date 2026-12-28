@@ -6,6 +6,7 @@
   document.head.append(Object.assign(document.createElement("style"), { textContent: `
     .xmas{pointer-events:none}
     .xmas-snow{position:absolute;inset:0;width:100%;height:100%}
+    .xmas-night{position:absolute;inset:0;background:#0b0c12;opacity:0}
     .hero-inner,.page-hero-inner,.join,footer,footer>div{position:relative}
     .join>*{position:relative;z-index:1}
     .xmas-trees{position:absolute;right:0;bottom:100%;width:clamp(120px,12vw,168px);aspect-ratio:24/17;background:url(img/xmas-trees.webp) center/contain no-repeat}
@@ -34,9 +35,9 @@
     title.after(Object.assign(document.createElement("p"), { className: "xmas new-year", textContent: `Happy New Year ${month === 1 ? year : year + 1}` }));
   }
 
-  // Fireworks: a 15-second show. Every spark is thrown out on a sphere, slowed by the air, pulled down and
+  // Fireworks: a 12-second show. Every spark is thrown out on a sphere, slowed by the air, pulled down and
   // carried by the wind, and drawn with the streak it leaves behind. Times, places, sizes and shapes differ on every visit.
-  const SHOW = 15, RISE = 0.9;
+  const SHOW = 12, RISE = 0.9, TOGETHER = 5; // at most this many open at once, so slower computers keep up
   const any = list => list[Math.floor(Math.random() * list.length)];
   const ray = (angle, speed) => ({ x: Math.cos(angle) * speed, y: Math.sin(angle) * speed, seed: Math.random() });
   const rays = (n, f) => Array.from({ length: Math.round(n) }, (_, i) => f(i / n * Math.PI * 2, i));
@@ -55,7 +56,7 @@
   };
   function makeShow(home) {
     const wide = innerWidth > 900, shells = [];
-    const spots = [], wind = tilt(0.12);
+    const spots = [], busy = [], wind = tilt(0.12);
     const spot = () => { // anywhere, but of a few tries take the one farthest from the last bursts
       const tries = Array.from({ length: 4 }, () => {
         const f = Math.random();
@@ -70,8 +71,12 @@
     const add = at => {
       const name = any(["ball", "ball", "ball", "willow", "willow", "palm", "palm", "split"]), vary = 0.88 + Math.random() * 0.24;
       const kind = { ...KINDS[name], drag: KINDS[name].drag * vary, fall: KINDS[name].fall * (0.8 + Math.random() * 0.4) };
-      const end = SHOW - RISE - (name === "split" ? 2.3 : kind.life), rise = RISE * (0.75 + Math.random() * 0.25);
-      const shell = { at: at < end ? at : end - Math.random() * 0.5, rise, kind, ...spot(), dx: 0, dy: 0, size: 0.5 + Math.random() * 0.85, lean: tilt(1.6), wind };
+      const open = name === "split" ? 2.3 : kind.life, latest = SHOW - RISE - open, rise = RISE * (0.75 + Math.random() * 0.25);
+      if (at > latest) at = latest - Math.random() * 0.5;
+      const from = at + rise, to = from + open * 0.8; // the last fifth is nearly dark
+      if (busy.filter(b => b.from < to && from < b.to).length >= TOGETHER) return;
+      busy.push({ from, to });
+      const shell = { at, rise, kind, ...spot(), dx: 0, dy: 0, size: 0.5 + Math.random() * 0.85, lean: tilt(1.6), wind };
       const [color, second] = any(kind.colors), n = wide ? 1 : 0.7;
       shell.stars = [{ color, sparks: kind.outer(n) }, ...(kind.inner ? [{ color: second, sparks: kind.inner(n) }] : [])];
       shells.push(shell);
@@ -82,9 +87,9 @@
       }
     };
     // now one, now a few together, now a short pause; then a finale
-    for (let at = 0.1; at < 10; at += 0.25 + Math.random() ** 2 * 1.6)
-      for (let n = any([1, 1, 1, 2, 2, 3]); n--;) add(at + Math.random() * 0.35);
-    for (let n = 7 + Math.random() * 4; n > 0; n--) add(10.2 + Math.random() * 1.6);
+    for (let at = 0.1; at < SHOW - 5; at += 0.25 + Math.random() ** 2 * 1.1)
+      for (let n = any([1, 1, 2, 2]); n--;) add(at + Math.random() * 0.35);
+    for (let n = 7 + Math.random() * 4; n > 0; n--) add(SHOW - 4.8 + Math.random() * 1.6);
     return shells;
   }
   function drawShell(ctx, shell, time, w, floor) {
@@ -120,6 +125,7 @@
         ctx.beginPath();
         for (const s of lit) { ctx.moveTo(x0 + s.x * R * e0, f0 + s.y * R * e0); ctx.lineTo(x1 + s.x * R * e1, f1 + s.y * R * e1); }
         const alpha = fade * (1 - i / kind.steps) ** 1.5;
+        ctx.lineCap = i < 2 ? "round" : "butt"; // round ends only where they show
         if (i < 2) line(color, alpha * 0.16, thick * 4);
         line(color, alpha * 0.85, thick * (1 - i / kind.steps * 0.55));
         if (!i) line("#fff", fade * Math.max(0.25, 1 - t * 1.6), thick * 0.85); // white-hot at first
@@ -139,27 +145,27 @@
     const size = () => {
       if (join && area === footer) { up = join.offsetHeight; cv.style.cssText = `top:${-up}px;height:calc(100% + ${up}px)`; }
       w = cv.offsetWidth; h = cv.offsetHeight;
-      cv.width = w * devicePixelRatio; cv.height = h * devicePixelRatio;
-      ctx.scale(devicePixelRatio, devicePixelRatio);
+      const px = Math.min(devicePixelRatio, 1.5, Math.max(1, Math.sqrt(1e6 / (w * h)))); // big sharp screens would stutter at full detail
+      cv.width = w * px; cv.height = h * px;
+      ctx.scale(px, px);
     };
     size();
     const flakes = Array.from({ length: Math.round((innerWidth > 820 ? 40 : 20) * h / (h - up)) }, () => (
       { x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2, p: Math.random() * 7 }));
     // Fireworks over the home banner and over Join us, once in each place per page view
     const home = area === hero && !!title;
+    const night = home && newYear && !still && deco("div", "night"); // falls over the bright photos for the length of the show
+    if (night) cv.before(night);
     let show = newYear && !still && (home || up) ? makeShow(home) : null, time = 0;
     const draw = (now, dt) => {
       ctx.clearRect(0, 0, w, h);
       if (show) {
         time += dt;
-        if (home) { // night falls over the bright photos for the length of the show
-          ctx.globalAlpha = Math.max(0, Math.min(1, time / 1.2, (SHOW - time) / 1.5)) * 0.78;
-          ctx.fillStyle = "#0b0c12"; ctx.fillRect(0, 0, w, h);
-        }
-        ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+        if (night) night.style.opacity = Math.max(0, Math.min(1, time / 1.2, (SHOW - time) / 1.5)) * 0.78;
+        ctx.globalCompositeOperation = "lighter";
         for (const shell of show) drawShell(ctx, shell, time, w, up || h);
         ctx.globalCompositeOperation = "source-over";
-        if (time > SHOW) show = null;
+        if (time > SHOW) { show = null; if (night) night.remove(); }
       }
       ctx.fillStyle = "#fff";
       for (const f of flakes) {
