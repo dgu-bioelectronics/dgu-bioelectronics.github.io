@@ -308,4 +308,4 @@ if (!wantsEdit() && location.hostname !== "localhost") {
 
 // Winter and new year decorations, December and January (Korean time)
 if (["12", "1"].includes(new Date().toLocaleString("en", { timeZone: "Asia/Seoul", month: "numeric" })))
-  document.body.append(Object.assign(document.createElement("script"), { src: "xmas.js?v=25" }));
+  document.body.append(Object.assign(document.createElement("script"), { src: "xmas.js?v=26" }));
